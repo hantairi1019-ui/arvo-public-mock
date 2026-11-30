@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P008 楽天ROOM・アフィリエイト SNS運用分析SaaS | UI Mock</title>
+<style>
+:root{
+  --bg:#f4f6fb;
+  --panel:#ffffff;
+  --ink:#152033;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --brand:#4f46e5;
+  --brand-hover:#4338ca;
+  --brand-soft:#eef2ff;
+  --nav:#131826;
+  --nav-hover:#232b42;
+  --green:#0f766e;
+  --green-soft:#e6f7f5;
+  --amber:#b45309;
+  --amber-soft:#fef3c7;
+  --red:#be123c;
+  --red-soft:#ffe4e6;
+  --blue:#1d4ed8;
+  --blue-soft:#dbeafe;
+  --rakuten:#bf0000;
+  --rakuten-soft:#fee2e2;
+  --shadow:0 6px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{min-height:100vh;display:flex}
+.sidebar{width:256px;background:var(--nav);color:#fff;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px;border-bottom:1px solid #263047}
+.brandmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#3b82f6);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em;color:#fff}
+.brand strong{font-size:15px;display:block;line-height:1.2}
+.brand small{display:block;color:#94a3b8;font-size:10px;letter-spacing:.08em;margin-top:2px}
+.tenant{margin:16px 2px 18px;padding:10px 11px;background:#1e263b;border:1px solid #303b57;border-radius:10px}
+.tenant label{display:block;color:#94a3b8;font-size:10px;margin-bottom:4px;letter-spacing:.04em}
+.tenant select{width:100%;background:transparent;color:#fff;border:0;outline:0;font-weight:600;font-size:12px}
+.tenant option{color:var(--ink)}
+.navlabel{font-size:10px;color:#64748b;letter-spacing:.12em;padding:0 10px;margin:12px 0 6px;font-weight:700}
+.nav button{width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:10px 11px;border-radius:9px;margin:2px 0;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:500;transition:background .15s,color .15s}
+.nav button:hover,.nav button.active{background:var(--nav-hover);color:#fff}
+.nav button.active{box-shadow:inset 3px 0 0 #818cf8}
+.nav svg,.mobilebar svg{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.navbadge{margin-left:auto;background:#312e81;color:#e0e7ff;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700}
+.navbadge.warn{background:#9f1239;color:#ffe4e6}
+.sidefoot{margin-top:auto;padding:14px 10px 0;border-top:1px solid #263047;color:#94a3b8;font-size:11px}
+.sidefoot b{color:#fff;display:block;font-size:12px;margin-bottom:2px}
+.main{min-width:0;flex:1;display:flex;flex-direction:column}
+.topbar{height:64px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.topleft{display:flex;align-items:center;gap:12px}
+.crumb{color:var(--muted);font-size:12px}
+.crumb b{color:var(--ink)}
+.topright{display:flex;align-items:center;gap:12px}
+.monthsel{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;background:#fff;color:var(--ink);font-weight:600}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:12px;flex-shrink:0}
+.user{font-size:12px;font-weight:700;line-height:1.2}
+.user small{display:block;color:var(--muted);font-weight:400;font-size:10px}
+.content{padding:24px 28px 40px;max-width:1440px;width:100%;margin:0 auto}
+.page{display:none}
+.page.active{display:block}
+.banner{padding:12px 15px;border-radius:10px;background:var(--brand-soft);border:1px solid #c7d2fe;color:#3730a3;font-size:12px;margin-bottom:18px;display:flex;gap:10px;align-items:flex-start}
+.banner.warn{background:var(--amber-soft);border-color:#fde68a;color:#92400e}
+.banner.danger{background:var(--red-soft);border-color:#fecdd3;color:#9f1239}
+.banner strong{display:block;margin-bottom:2px;font-size:12px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.pagehead h1{font-size:22px;line-height:1.25;margin:0 0 4px;letter-spacing:-.02em}
+.pagehead p{margin:0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid transparent;border-radius:8px;padding:8px 14px;font-weight:600;font-size:12px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;gap:6px;transition:background .15s}
+.btn:hover{background:var(--brand-hover)}
+.btn.secondary{background:#fff;color:#334155;border-color:var(--line)}
+.btn.secondary:hover{background:#f8fafc}
+.btn.danger{background:#fff;color:var(--red);border-color:#fecdd3}
+.btn.small{padding:5px 10px;font-size:11px}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.tierhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.tierhead h2{font-size:13px;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.tierbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e2e8f0;color:#334155}
+.tierbadge.kgi{background:var(--brand-soft);color:var(--brand)}
+.tierbadge.funnel{background:var(--blue-soft);color:var(--blue)}
+.tierbadge.act{background:var(--green-soft);color:var(--green)}
+.tierbadge.risk{background:var(--red-soft);color:var(--red)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gmain{grid-template-columns:minmax(0,1.45fr) minmax(300px,.95fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.statlabel{color:var(--muted);font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.statnum{font-size:25px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
+.statfoot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bar{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.bar > i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .25s}
+.bar.green > i{background:var(--green)}
+.bar.amber > i{background:#d97706}
+.bar.red > i{background:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+.pill.err{background:var(--red-soft);color:var(--red)}
+.pill.info{background:var(--blue-soft);color:var(--blue)}
+.pill.muted{background:#f1f5f9;color:#475569}
+.plat{display:inline-flex;align-items:center;justify-content:center;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em}
+.plat.x{background:#0f172a;color:#fff}
+.plat.threads{background:#334155;color:#fff}
+.plat.rakuten{background:var(--rakuten);color:#fff}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:9px 14px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.active{color:var(--brand);border-bottom-color:var(--brand)}
+.tablecard{padding:0;overflow:hidden}
+.tablehead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tablehead h3{margin:0;font-size:14px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #edf2f7;font-size:12px}
+th{font-size:11px;color:var(--muted);font-weight:700;background:#f8fafc}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f8fafc}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#fcfdff}
+.filters input,.filters select,.formrow input,.formrow select,.formrow textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:var(--ink);font-size:12px;outline:0}
+.filters input{min-width:210px;flex:1}
+.formrow{margin-bottom:12px}
+.formrow label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#334155}
+.formrow input,.formrow select,.formrow textarea{width:100%}
+.formrow textarea{min-height:84px;resize:vertical}
+.formrow input:focus,.formrow select:focus,.formrow textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+.subline{font-size:11px;color:var(--muted)}
+.delta-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px}
+.delta-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.delta-row:last-child{border-bottom:0}
+.codeblock{background:#0f172a;color:#e2e8f0;padding:13px 15px;border-radius:10px;font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;margin:0}
+.chartwrap{width:100%;overflow-x:auto}
+.chartlegend{display:flex;gap:14px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.chartlegend span{display:inline-flex;align-items:center;gap:5px}
+.chartlegend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.riskstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.riskitem{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.riskitem.alert{border-color:#fecdd3;background:#fff1f2}
+.modalback{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modalback.show{display:flex}
+.modal{width:min(640px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 24px 64px rgba(15,23,42,.28)}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.modalhead h2{font-size:16px;margin:0}
+.closebtn{border:0;background:#f1f5f9;border-radius:8px;width:30px;height:30px;font-size:16px;color:#334155}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#0f172a;color:#fff;padding:10px 16px;border-radius:9px;font-size:12px;font-weight:500;z-index:40;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobilebar{display:none}
+.guard-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.guard-item{font-size:11px;padding:7px 10px;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.guard-item.ok{background:var(--green-soft);color:var(--green)}
+.guard-item.warn{background:var(--amber-soft);color:var(--amber)}
+.guard-item.err{background:var(--red-soft);color:var(--red)}
+@media(max-width:1100px){
+  .sidebar{width:220px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gmain{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .shell{display:block}
+  .sidebar{display:none}
+  .topbar{padding:0 14px;height:58px}
+  .crumb{display:none}
+  .content{padding:16px 14px 82px}
+  .g4,.g3,.g2,.riskstrip{grid-template-columns:1fr}
+  .mobilebar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20}
+  .mobilebar button{border:0;background:transparent;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600}
+  .mobilebar button.active{color:var(--brand)}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brandmark">P8</div>
+      <div>
+        <strong>AffiPulse</strong>
+        <small>RAKUTEN × SNS ANALYTICS</small>
+      </div>
+    </div>
+    <div class="tenant">
+      <label for="tenantSelect">現在のワークスペース（Tenant）</label>
+      <select id="tenantSelect">
+        <option value="0">サンプル運用チームA（複数SNS）</option>
+        <option value="1">サンプル副業チームB（単一ROOM）</option>
+      </select>
+    </div>
+    <div class="navlabel">ANALYTICS</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        KPIダッシュボード
+      </button>
+      <button data-page="accounts">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
+        アカウント・共用ROOM
+      </button>
+      <button data-page="ingest">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        日次実績・API/CSV取込
+      </button>
+      <button data-page="ledger">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        商品投稿台帳
+        <span class="navbadge warn" id="navLedgerWarn">2</span>
+      </button>
+      <button data-page="targets">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        KPI目標設定
+      </button>
+    </nav>
+    <div class="navlabel">TENANT ADMIN</div>
+    <nav class="nav">
+      <button data-page="members">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        メンバー・連携トークン
+      </button>
+      <button data-page="audit">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        操作履歴・設定
+      </button>
+    </nav>
+    <div class="sidefoot">
+      <b>佐藤 結衣</b>
+      Tenant Admin / 架空デモユーザー
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topleft">
+        <span class="crumb">P008 Workspace / <b id="crumb">KPIダッシュボード</b></span>
+      </div>
+      <div class="topright">
+        <select class="monthsel" id="monthSelect" aria-label="対象年月">
+          <option value="2026-11">2026年11月 (JST)</option>
+          <option value="2026-10">2026年10月 (JST)</option>
+        </select>
+        <div class="avatar">佐</div>
+        <div class="user">佐藤 結衣<small>Tenant Admin</small></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="banner">
+        <div>
+          <strong>画面モック（草案・認識合わせ用）</strong>
+          本モックは P008 の要件・4階層KPI表示・操作フローの認識合わせを目的とした試作です。表示中のテナント・アカウント・数値はすべて架空のサンプルデータであり、本番機能・認証・外部API接続の実装済みを示すものではありません。
+        </div>
+      </div>
+
+      <!-- UI-01: 4階層KPIダッシュボード -->
+      <section class="page active" id="dashboard">
+        <div class="pagehead">
+          <div>
+            <h1>4階層KPIダッシュボード</h1>
+            <p>楽天ROOM・楽天アフィリエイト・X・Threads の予実と健全性を一画面で把握します（すべて JST 基準）。</p>
+          </div>
+          <div class="actions">
+            <select class="monthsel" id="dashPlatformFilter" onchange="renderDashboard()">
+              <option value="all">全プラットフォーム</option>
+              <option value="rakuten">楽天ROOM・アフィリエイト</option>
+              <option value="x">X のみ</option>
+              <option value="threads">Threads のみ</option>
+            </select>
+            <button class="btn secondary" onclick="showPage('targets')">KPI目標を編集</button>
+            <button class="btn" onclick="showPage('ingest')">日次実績を記録</button>
+          </div>
+        </div>
+
+        <div class="tierhead">
+          <h2><span class="tierbadge kgi">Tier 1: KGI</span> 最終収益成果（楽天アフィリエイト）</h2>
+          <span class="subline" id="kgiAsOf">最終確認: 2026-11-30 21:00 JST（暫定値）</span>
+        </div>
+        <div class="grid g4" id="kgiCards"></div>
+
+        <div class="tierhead">
+          <h2><span class="tierbadge funnel">Tier 2: Funnel</span> 転換効率・チャネル成長</h2>
+          <span class="subline">ゼロ除算時は「—」表示・推測補完なし</span>
+        </div>
+        <div class="grid g4" id="funnelCards"></div>
+
+        <div class="tierhead">
+          <h2><span class="tierbadge act">Tier 3: Activity</span> 行動量・ルール達成率（本日 JST）</h2>
+          <span class="subline">デイリー投稿 2件/日・ROOM交流 15件/日 基準</span>
+        </div>
+        <div class="grid g3" id="activityCards"></div>
+
+        <div class="tierhead">
+          <h2><span class="tierbadge risk">Tier 4: Health / Risk</span> アカウント安全性・停止監視</h2>
+          <span class="subline">403・レート制限・ログイン切れの当月累計</span>
+        </div>
+        <div class="riskstrip" id="riskStrip"></div>
+
+        <div class="grid gmain" style="margin-top:18px">
+          <div class="card">
+            <div class="tablehead" style="padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px">
+              <div>
+                <h3>直近14日間 クリック差分 × 商品投稿数 推移</h3>
+                <div class="subline">楽天月次累計から JST 基準で自動算出した日次差分と投稿数の相関</div>
+              </div>
+              <div class="chartlegend">
+                <span><i style="background:#4f46e5"></i>日次クリック差分</span>
+                <span><i style="background:#0f766e"></i>商品投稿数</span>
+              </div>
+            </div>
+            <div class="chartwrap" id="trendChart"></div>
+          </div>
+
+          <div class="card">
+            <div class="tablehead" style="padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px">
+              <div>
+                <h3>共用ROOM ジャンル別傾向（帰属補助）</h3>
+                <div class="subline">投稿台帳のジャンル構成とクリック反応の傾向</div>
+              </div>
+              <button class="btn secondary small" onclick="showPage('ledger')">台帳へ</button>
+            </div>
+            <div id="genreSummary"></div>
+          </div>
+        </div>
+
+        <div class="card tablecard" style="margin-top:18px">
+          <div class="tablehead">
+            <div>
+              <h3>SNSアカウント別 パフォーマンス一覧（SNS別分離表示）</h3>
+              <div class="subline">X・Threads は同一ジャンルでも別行管理。アフィリエイト対象外は明示区別。</div>
+            </div>
+            <button class="btn secondary small" onclick="showPage('accounts')">アカウント管理へ</button>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SNS</th>
+                  <th>アカウント</th>
+                  <th>ジャンル</th>
+                  <th>紐づけ楽天ROOM</th>
+                  <th>状態</th>
+                  <th>フォロワー（月間増減）</th>
+                  <th>エンゲージメント率</th>
+                  <th>行動達成率</th>
+                  <th>警告数</th>
+                </tr>
+              </thead>
+              <tbody id="dashAccountRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- UI-02: アカウント・共用ROOM管理 -->
+      <section class="page" id="accounts">
+        <div class="pagehead">
+          <div>
+            <h1>アカウント・共用ROOM管理</h1>
+            <p>X・Threads を SNS ごとに分離管理し、共用される楽天ROOM／アフィリエイトリソースと多対1で紐づけます。</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="openAddAccountModal()">アカウントを追加</button>
+          </div>
+        </div>
+        <div class="banner">
+          <div>
+            <strong>セキュリティ原則</strong>
+            SNS・楽天のログインパスワード、セッションCookie、認証トークンは本システムに登録しません。Gmail等の復旧メモは任意ラベルのみ保持する想定です。
+          </div>
+        </div>
+        <div class="tabs" id="accountTabs">
+          <button class="active" data-acctab="x">X アカウント</button>
+          <button data-acctab="threads">Threads アカウント</button>
+          <button data-acctab="rakuten">楽天ROOM・アフィリエイト（共用リソース）</button>
+        </div>
+        <div class="card tablecard">
+          <div class="tablewrap" id="accountTabContent"></div>
+        </div>
+      </section>
+
+      <!-- UI-03: 日次実績入力・API/CSV取込 -->
+      <section class="page" id="ingest">
+        <div class="pagehead">
+          <div>
+            <h1>日次実績入力・API/CSV取込</h1>
+            <p>毎日21時の定期分析データを手動・CSV・Ingestion API の3経路で登録し、月次累計から日次差分を自動算出します。</p>
+          </div>
+        </div>
+        <div class="tabs" id="ingestTabs">
+          <button class="active" data-ingtab="manual">21時定期実績 手動入力</button>
+          <button data-ingtab="csv">CSV インポート</button>
+          <button data-ingtab="api">API / Webhook 連携</button>
+        </div>
+
+        <div id="ingManual">
+          <div class="grid g2">
+            <div class="card">
+              <h3 style="margin:0 0 14px;font-size:14px">楽天アフィリエイト・ROOM 21時実績入力</h3>
+              <div class="grid g2">
+                <div class="formrow">
+                  <label for="inDate">対象日（JST）*</label>
+                  <input type="date" id="inDate" value="2026-11-30" oninput="previewDelta()">
+                </div>
+                <div class="formrow">
+                  <label for="inResource">対象楽天リソース *</label>
+                  <select id="inResource" onchange="previewDelta()"></select>
+                </div>
+              </div>
+              <div class="grid g3">
+                <div class="formrow">
+                  <label for="inClicks">当月累計クリック数 *</label>
+                  <input type="number" id="inClicks" value="1895" min="0" oninput="previewDelta()">
+                </div>
+                <div class="formrow">
+                  <label for="inConv">当月累計成果件数 *</label>
+                  <input type="number" id="inConv" value="44" min="0" oninput="previewDelta()">
+                </div>
+                <div class="formrow">
+                  <label for="inReward">当月累計報酬額（円）*</label>
+                  <input type="number" id="inReward" value="39400" min="0" oninput="previewDelta()">
+                </div>
+              </div>
+              <div class="grid g3">
+                <div class="formrow">
+                  <label for="inRoomItems">ROOM コレ！商品数</label>
+                  <input type="number" id="inRoomItems" value="318" min="0">
+                </div>
+                <div class="formrow">
+                  <label for="inRoomFollowers">ROOM フォロワー数</label>
+                  <input type="number" id="inRoomFollowers" value="1264" min="0">
+                </div>
+                <div class="formrow">
+                  <label for="inRoomInteract">本日 ROOM 交流数</label>
+                  <input type="number" id="inRoomInteract" value="15" min="0">
+                </div>
+              </div>
+              <div class="formrow">
+                <label for="inCertainty">確度区分</label>
+                <select id="inCertainty">
+                  <option value="provisional">暫定値（21時確認時点の楽天表示値）</option>
+                  <option value="measured">確定値（月次確定反映後）</option>
+                </select>
+              </div>
+              <div class="actions">
+                <button class="btn" onclick="submitManualRakuten()">実績を保存してダッシュボードに反映</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin:0 0 14px;font-size:14px">自動差分・派生KPIプレビュー（JST 月境界考慮）</h3>
+              <div class="delta-box" id="deltaPreview"></div>
+              <div class="hint" style="margin-top:12px">
+                ・同月（YYYY-MM 一致）の直近レコードがある場合は「今回累計 − 前回累計」で日次差分を自動算出します。<br>
+                ・JST の月初（例：12/01）は自動リセットし、当月累計をそのまま日次差分とします。<br>
+                ・取消等で累計が減少した場合はエラーとせず「調整あり（負の差分）」として明示記録します。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ingCsv" style="display:none">
+          <div class="card">
+            <h3 style="margin:0 0 10px;font-size:14px">CSV インポート（プレビュー・検証デモ）</h3>
+            <p class="subline" style="margin:0 0 12px">楽天アフィリエイト管理画面のレポートCSV、または定型の日次実績CSVを取り込む想定です（フォーマット詳細は OQ-03 で確定）。</p>
+            <div class="formrow">
+              <label for="csvInput">CSVサンプル（編集して検証できます）</label>
+              <textarea id="csvInput">metric_date,target_type,target_key,cumulative_clicks,cumulative_conversions,cumulative_reward_jpy,certainty
+2026-11-30,rakuten_resource,sample_room_01,1910,45,40200,provisional</textarea>
+            </div>
+            <div class="actions">
+              <button class="btn secondary" onclick="validateCsvDemo()">バリデーション確認</button>
+              <button class="btn" onclick="importCsvDemo()">CSVを取込実行（デモ）</button>
+            </div>
+            <div id="csvResult" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+        <div id="ingApi" style="display:none">
+          <div class="grid g2">
+            <div class="card">
+              <h3 style="margin:0 0 10px;font-size:14px">Ingestion API ペイロード仕様（案）</h3>
+              <p class="subline" style="margin:0 0 10px">外部の21時定期分析エージェントから JSON で日次実績を送信する契約境界です。テナントIDは Authorization トークンからサーバー側で強制決定します。</p>
+              <pre class="codeblock">POST /api/v1/ingest/daily-snapshots
+Authorization: Bearer &lt;TENANT_SCOPED_INGESTION_TOKEN&gt;
+Content-Type: application/json
+
+{
+  "metric_date": "2026-11-30",
+  "recorded_at_jst": "2026-11-30T21:00:12+09:00",
+  "source": "api",
+  "certainty": "provisional",
+  "rakuten_resource_key": "sample_room_01",
+  "metrics": {
+    "cumulative_clicks": 1895,
+    "cumulative_conversions": 44,
+    "cumulative_reward_jpy": 39400,
+    "room_items": 318,
+    "room_followers": 1264,
+    "room_likes": 4820
+  }
+}</pre>
+            </div>
+            <div class="card tablecard">
+              <div class="tablehead"><h3>最近の自動取込ログ（サンプル）</h3></div>
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>受信日時 (JST)</th><th>トークン</th><th>対象</th><th>結果</th></tr></thead>
+                  <tbody id="apiLogRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UI-04: 楽天商品投稿台帳 -->
+      <section class="page" id="ledger">
+        <div class="pagehead">
+          <div>
+            <h1>楽天商品投稿台帳・ルールチェック</h1>
+            <p>投稿した楽天商品を一覧管理し、14日重複・商品タイプ連続・URL形式（Threads長URL / X短縮URL）を自動検証します。</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="openAddPostModal()">商品投稿を登録</button>
+          </div>
+        </div>
+        <div class="card tablecard">
+          <div class="filters">
+            <input id="ledgerSearch" placeholder="商品名・アカウント・商品タイプで検索" oninput="renderLedger()">
+            <select id="ledgerPlatFilter" onchange="renderLedger()">
+              <option value="">全SNS</option>
+              <option value="x">X</option>
+              <option value="threads">Threads</option>
+            </select>
+            <select id="ledgerWarnFilter" onchange="renderLedger()">
+              <option value="">すべて（正常・警告）</option>
+              <option value="warn">警告ありのみ</option>
+              <option value="ok">ルール適合のみ</option>
+            </select>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>投稿日時 (JST)</th>
+                  <th>SNS / アカウント</th>
+                  <th>商品名・URLキー</th>
+                  <th>商品タイプ</th>
+                  <th>確認価格</th>
+                  <th>URL形式</th>
+                  <th>#PR</th>
+                  <th>ルール判定</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- UI-05: KPI目標設定 -->
+      <section class="page" id="targets">
+        <div class="pagehead">
+          <div>
+            <h1>KPI目標設定（月別）</h1>
+            <p>テナント全体の月間KGIおよび行動量・安全性目標を設定します。保存するとダッシュボード達成率へ即反映されます。</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:760px">
+          <div class="grid g2">
+            <div class="formrow">
+              <label for="tgtReward">月間 成果報酬額目標（円）</label>
+              <input type="number" id="tgtReward" min="0" step="1000">
+            </div>
+            <div class="formrow">
+              <label for="tgtConv">月間 成果件数目標（件）</label>
+              <input type="number" id="tgtConv" min="0">
+            </div>
+            <div class="formrow">
+              <label for="tgtClicks">月間 楽天クリック数目標（件）</label>
+              <input type="number" id="tgtClicks" min="0">
+            </div>
+            <div class="formrow">
+              <label for="tgtFollowers">月間 SNSフォロワー純増目標（人）</label>
+              <input type="number" id="tgtFollowers" min="0">
+            </div>
+            <div class="formrow">
+              <label for="tgtDailyPosts">日次 楽天商品投稿目標（件/日）</label>
+              <input type="number" id="tgtDailyPosts" min="0">
+            </div>
+            <div class="formrow">
+              <label for="tgtDailyInteract">日次 楽天ROOM交流目標（件/日）</label>
+              <input type="number" id="tgtDailyInteract" min="0">
+            </div>
+          </div>
+          <div class="actions" style="margin-top:8px">
+            <button class="btn" onclick="saveTargets()">目標値を保存</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- UI-06: メンバー・連携トークン -->
+      <section class="page" id="members">
+        <div class="pagehead">
+          <div>
+            <h1>メンバー・連携トークン管理</h1>
+            <p>テナント内ロールと、21時定期分析エージェント向けの Ingestion API トークンを管理します。</p>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="toast('メンバー招待メール送信はモック未実装です')">メンバーを招待</button>
+            <button class="btn" onclick="issueTokenDemo()">連携トークンを発行</button>
+          </div>
+        </div>
+        <div class="grid g2">
+          <div class="card tablecard">
+            <div class="tablehead"><h3>テナントメンバー（5ロールモデル）</h3></div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>氏名 / メール</th><th>ロール</th><th>状態</th></tr></thead>
+                <tbody>
+                  <tr><td><b>佐藤 結衣</b><div class="subline">yui@example.test</div></td><td>Tenant Owner</td><td><span class="pill ok">参加中</span></td></tr>
+                  <tr><td><b>高橋 蓮</b><div class="subline">ren@example.test</div></td><td>Tenant Admin</td><td><span class="pill ok">参加中</span></td></tr>
+                  <tr><td><b>中村 彩</b><div class="subline">aya@example.test</div></td><td>Operator</td><td><span class="pill ok">参加中</span></td></tr>
+                  <tr><td><b>小林 拓海</b><div class="subline">takumi@example.test</div></td><td>Analyst</td><td><span class="pill ok">参加中</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card tablecard">
+            <div class="tablehead"><h3>Ingestion API トークン</h3></div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>トークン名</th><th>スコープ</th><th>最終利用</th><th>操作</th></tr></thead>
+                <tbody id="tokenRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UI-07: 操作履歴・設定 -->
+      <section class="page" id="audit">
+        <div class="pagehead">
+          <div>
+            <h1>操作履歴・ワークスペース設定</h1>
+            <p>テナント内の実績登録・目標変更・取込操作の監査履歴と基本設定を確認します。</p>
+          </div>
+        </div>
+        <div class="grid gmain">
+          <div class="card tablecard">
+            <div class="tablehead"><h3>監査ログ（Tenant境界適用）</h3></div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>日時 (JST)</th><th>操作者</th><th>種別</th><th>詳細</th></tr></thead>
+                <tbody id="auditRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 12px;font-size:14px">ワークスペース基本設定</h3>
+            <div class="formrow"><label>ワークスペース名</label><input id="setTenantName" value="サンプル運用チームA"></div>
+            <div class="formrow"><label>タイムゾーン（固定基準）</label><input value="Asia/Tokyo (JST / UTC+09:00)" readonly></div>
+            <div class="formrow"><label>商品重複チェック期間（日）</label><input type="number" value="14"></div>
+            <div class="formrow"><label>定時分析基準時刻</label><input value="21:00 JST"></div>
+            <button class="btn" onclick="toast('設定保存はモック表示のみです')">設定を保存</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+            <div class="subline"><b>将来拡張（P2予定）</b>：週次・月次PDCAレビューボード、契約プラン・課金上限、Slack/Discord 異常通知</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobilebar">
+      <button class="active" data-page="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        KPI
+      </button>
+      <button data-page="accounts">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+        アカウント
+      </button>
+      <button data-page="ingest">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        実績取込
+      </button>
+      <button data-page="ledger">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+        商品台帳
+      </button>
+      <button data-page="targets">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        目標
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 id="modalTitle">モーダル</h2>
+      <button class="closebtn" onclick="closeModal()" aria-label="閉じる">×</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modalfoot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const tenants = [
+  {
+    id: 0,
+    name: 'サンプル運用チームA（複数SNS）',
+    targets: { reward: 50000, conv: 60, clicks: 2500, followers: 300, dailyPosts: 2, dailyInteract: 15 },
+    rakutenResources: [
+      { key: 'sample_room_01', name: 'サンプルROOM 本館（共用）', items: 316, followers: 1258, followersDelta: 42, likes: 4810, likesDelta: 190, prevDate: '2026-11-29', prevClicks: 1810, prevConv: 41, prevReward: 36800, curClicks: 1810, curConv: 41, curReward: 36800, todayInteract: 15, todayPosts: 2 },
+      { key: 'sample_room_02', name: 'サンプルROOM 美容別館', items: 112, followers: 480, followersDelta: 18, likes: 1320, likesDelta: 64, prevDate: '2026-11-29', prevClicks: 420, prevConv: 9, prevReward: 8100, curClicks: 420, curConv: 9, curReward: 8100, todayInteract: 12, todayPosts: 2 }
+    ],
+    accounts: [
+      { id: 'x1', platform: 'x', handle: '@sample_beauty_x', name: 'サンプル美容メモ', genre: '美容', assignee: '中村 彩', status: 'active', affiliate: true, roomKey: 'sample_room_02', followers: 1420, followerDelta: 68, engRate: 3.4, actRate: 94, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 'x2', platform: 'x', handle: '@sample_gourmet_x', name: 'サンプルお取り寄せ', genre: 'グルメ・食品', assignee: '中村 彩', status: 'active', affiliate: true, roomKey: 'sample_room_01', followers: 980, followerDelta: 41, engRate: 2.9, actRate: 88, warn403: 1, warnRate: 0, loginIssue: false },
+      { id: 'x3', platform: 'x', handle: '@sample_dev_x', name: 'サンプル開発ログ', genre: '個人開発', assignee: '高橋 蓮', status: 'active', affiliate: false, roomKey: '', followers: 2150, followerDelta: 85, engRate: 4.1, actRate: 100, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 't1', platform: 'threads', handle: '@sample_spice_th', name: 'サンプル旨辛まとめ', genre: 'グルメ・食品', assignee: '佐藤 結衣', status: 'active', affiliate: true, roomKey: 'sample_room_01', followers: 640, followerDelta: 52, engRate: 5.2, actRate: 96, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 't2', platform: 'threads', handle: '@sample_beauty_th', name: 'サンプルコスメノート', genre: '美容', assignee: '小林 拓海', status: 'active', affiliate: true, roomKey: 'sample_room_02', followers: 490, followerDelta: 34, engRate: 4.6, actRate: 82, warn403: 0, warnRate: 1, loginIssue: false },
+      { id: 't3', platform: 'threads', handle: '@sample_home_th', name: 'サンプル暮らし準備室', genre: '生活雑貨', assignee: '未割当', status: 'preparing', affiliate: true, roomKey: 'sample_room_01', followers: 25, followerDelta: 5, engRate: 0, actRate: 0, warn403: 0, warnRate: 0, loginIssue: false }
+    ],
+    trend: [
+      { d: '11/17', clicks: 98, posts: 3 }, { d: '11/18', clicks: 124, posts: 4 }, { d: '11/19', clicks: 110, posts: 3 },
+      { d: '11/20', clicks: 165, posts: 4 }, { d: '11/21', clicks: 142, posts: 4 }, { d: '11/22', clicks: 130, posts: 3 },
+      { d: '11/23', clicks: 158, posts: 4 }, { d: '11/24', clicks: 174, posts: 4 }, { d: '11/25', clicks: 215, posts: 4 },
+      { d: '11/26', clicks: 188, posts: 4 }, { d: '11/27', clicks: 162, posts: 3 }, { d: '11/28', clicks: 194, posts: 4 },
+      { d: '11/29', clicks: 206, posts: 4 }, { d: '11/30', clicks: 179, posts: 4 }
+    ],
+    ledger: [
+      { date: '2026-11-30 08:15', platform: 'threads', handle: '@sample_spice_th', item: '旨辛カップ麺 6種食べ比べセット', itemKey: 'item-spice-001', type: 'カップ麺', price: '1,980円 (11/30確認)', urlFormat: 'long_url', pr: true, warnings: [] },
+      { date: '2026-11-30 08:20', platform: 'x', handle: '@sample_beauty_x', item: '保湿ナイトリペア美容液 30ml', itemKey: 'item-cosme-014', type: '美容液', price: '3,480円 (11/30確認)', urlFormat: 'short_url_r10', pr: true, warnings: [] },
+      { date: '2026-11-29 18:10', platform: 'threads', handle: '@sample_beauty_th', item: '保湿ナイトリペア美容液 30ml', itemKey: 'item-cosme-014', type: '美容液', price: '3,480円 (11/29確認)', urlFormat: 'short_url_r10', pr: true, warnings: ['14日重複', 'Threads短縮URL'] },
+      { date: '2026-11-29 18:05', platform: 'x', handle: '@sample_gourmet_x', item: '北海道産ほたて貝柱 訳あり500g', itemKey: 'item-food-042', type: '海鮮', price: '3,980円 (11/29確認)', urlFormat: 'short_url_r10', pr: true, warnings: [] },
+      { date: '2026-11-28 08:30', platform: 'threads', handle: '@sample_spice_th', item: '薬膳スープ春雨 お試しセット', itemKey: 'item-spice-009', type: 'スープ', price: '1,480円 (11/28確認)', urlFormat: 'long_url', pr: true, warnings: [] },
+      { date: '2026-11-27 18:12', platform: 'threads', handle: '@sample_spice_th', item: '本格スパイス鍋スープ 3袋', itemKey: 'item-spice-008', type: 'スープ', price: '1,620円 (11/27確認)', urlFormat: 'long_url', pr: true, warnings: ['前日同タイプ連続'] }
+    ],
+    tokens: [
+      { name: '21時定期分析エージェント用', scope: 'ingest:daily_snapshots', lastUsed: '2026-11-29 21:01 JST', status: 'active' },
+      { name: 'デイリー投稿台帳登録用', scope: 'ingest:product_posts', lastUsed: '2026-11-30 08:21 JST', status: 'active' }
+    ],
+    apiLogs: [
+      { time: '2026-11-29 21:01', token: '21時定期分析用', target: 'sample_room_01', ok: true },
+      { time: '2026-11-29 21:01', token: '21時定期分析用', target: 'sample_room_02', ok: true },
+      { time: '2026-11-28 21:04', token: '21時定期分析用', target: 'sample_room_01', ok: true }
+    ],
+    audits: [
+      { time: '2026-11-30 08:21', actor: 'デイリー投稿台帳登録用 (API)', type: '投稿台帳登録', detail: '@sample_beauty_x / 保湿ナイトリペア美容液 30ml' },
+      { time: '2026-11-29 21:01', actor: '21時定期分析エージェント (API)', type: '日次実績取込', detail: 'sample_room_01 累計クリック 1,810 / 報酬 36,800円' },
+      { time: '2026-11-25 14:12', actor: '佐藤 結衣', type: 'KPI目標更新', detail: '2026年11月 報酬目標を 50,000円 に設定' }
+    ]
+  },
+  {
+    id: 1,
+    name: 'サンプル副業チームB（単一ROOM）',
+    targets: { reward: 20000, conv: 25, clicks: 1000, followers: 120, dailyPosts: 2, dailyInteract: 15 },
+    rakutenResources: [
+      { key: 'sample_room_b1', name: 'サンプル副業ROOM', items: 84, followers: 310, followersDelta: 14, likes: 920, likesDelta: 45, prevDate: '2026-11-29', prevClicks: 610, prevConv: 14, prevReward: 11200, curClicks: 610, curConv: 14, curReward: 11200, todayInteract: 10, todayPosts: 1 }
+    ],
+    accounts: [
+      { id: 'bx1', platform: 'x', handle: '@sample_side_x', name: 'サンプル時短家電', genre: '家電・時短', assignee: '佐藤 結衣', status: 'active', affiliate: true, roomKey: 'sample_room_b1', followers: 420, followerDelta: 22, engRate: 2.4, actRate: 75, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 'bt1', platform: 'threads', handle: '@sample_side_th', name: 'サンプル暮らしメモ', genre: '家電・時短', assignee: '佐藤 結衣', status: 'active', affiliate: true, roomKey: 'sample_room_b1', followers: 310, followerDelta: 19, engRate: 3.8, actRate: 80, warn403: 0, warnRate: 0, loginIssue: true }
+    ],
+    trend: [
+      { d: '11/17', clicks: 35, posts: 1 }, { d: '11/18', clicks: 42, posts: 2 }, { d: '11/19', clicks: 38, posts: 1 },
+      { d: '11/20', clicks: 51, posts: 2 }, { d: '11/21', clicks: 44, posts: 2 }, { d: '11/22', clicks: 49, posts: 2 },
+      { d: '11/23', clicks: 40, posts: 1 }, { d: '11/24', clicks: 55, posts: 2 }, { d: '11/25', clicks: 63, posts: 2 },
+      { d: '11/26', clicks: 58, posts: 2 }, { d: '11/27', clicks: 47, posts: 1 }, { d: '11/28', clicks: 54, posts: 2 },
+      { d: '11/29', clicks: 60, posts: 2 }, { d: '11/30', clicks: 48, posts: 1 }
+    ],
+    ledger: [
+      { date: '2026-11-30 08:05', platform: 'threads', handle: '@sample_side_th', item: 'コードレスハンディクリーナー 軽量モデル', itemKey: 'item-elec-003', type: '掃除家電', price: '6,980円 (11/30確認)', urlFormat: 'long_url', pr: true, warnings: [] }
+    ],
+    tokens: [
+      { name: '夜間実績取込トークン', scope: 'ingest:daily_snapshots', lastUsed: '2026-11-29 21:05 JST', status: 'active' }
+    ],
+    apiLogs: [
+      { time: '2026-11-29 21:05', token: '夜間実績取込トークン', target: 'sample_room_b1', ok: true }
+    ],
+    audits: [
+      { time: '2026-11-29 21:05', actor: '夜間実績取込トークン (API)', type: '日次実績取込', detail: 'sample_room_b1 累計クリック 610 / 報酬 11,200円' }
+    ]
+  }
+];
+
+let curTenantIdx = 0;
+let curAccTab = 'x';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen = n => Number(n || 0).toLocaleString('ja-JP') + '円';
+const num = n => Number(n || 0).toLocaleString('ja-JP');
+const pct = (a, b) => (!b || b <= 0) ? null : Math.round((a / b) * 100);
+const T = () => tenants[curTenantIdx];
+
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('.nav button, .mobilebar button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  const map = {
+    dashboard: 'KPIダッシュボード',
+    accounts: 'アカウント・共用ROOM管理',
+    ingest: '日次実績入力・API/CSV取込',
+    ledger: '楽天商品投稿台帳',
+    targets: 'KPI目標設定',
+    members: 'メンバー・連携トークン',
+    audit: '操作履歴・設定'
+  };
+  $('crumb').textContent = map[id] || id;
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+$('tenantSelect').addEventListener('change', e => {
+  curTenantIdx = Number(e.target.value);
+  $('setTenantName').value = T().name;
+  populateResourceSelect();
+  renderAll();
+  toast(T().name + ' に切り替えました（Tenant分離デモ）');
+});
+
+document.querySelectorAll('[data-acctab]').forEach(b => b.addEventListener('click', () => {
+  curAccTab = b.dataset.acctab;
+  document.querySelectorAll('[data-acctab]').forEach(x => x.classList.toggle('active', x.dataset.acctab === curAccTab));
+  renderAccounts();
+}));
+
+document.querySelectorAll('[data-ingtab]').forEach(b => b.addEventListener('click', () => {
+  const tab = b.dataset.ingtab;
+  document.querySelectorAll('[data-ingtab]').forEach(x => x.classList.toggle('active', x.dataset.ingtab === tab));
+  $('ingManual').style.display = tab === 'manual' ? 'block' : 'none';
+  $('ingCsv').style.display = tab === 'csv' ? 'block' : 'none';
+  $('ingApi').style.display = tab === 'api' ? 'block' : 'none';
+}));
+
+function renderDashboard() {
+  const t = T();
+  const pf = $('dashPlatformFilter').value;
+  const totalReward = t.rakutenResources.reduce((s, r) => s + r.curReward, 0);
+  const totalConv = t.rakutenResources.reduce((s, r) => s + r.curConv, 0);
+  const totalClicks = t.rakutenResources.reduce((s, r) => s + r.curClicks, 0);
+  const cvr = totalClicks > 0 ? ((totalConv / totalClicks) * 100).toFixed(2) + '%' : '—';
+  const epc = totalClicks > 0 ? (totalReward / totalClicks).toFixed(1) + '円' : '—';
+  const unitRev = totalConv > 0 ? Math.round(totalReward / totalConv).toLocaleString('ja-JP') + '円' : '—';
+  const rewPct = pct(totalReward, t.targets.reward);
+  const convPct = pct(totalConv, t.targets.conv);
+  const clkPct = pct(totalClicks, t.targets.clicks);
+
+  $('kgiCards').innerHTML = `
+    <div class="card">
+      <div class="statlabel">月間成果報酬額 <span class="pill ${rewPct>=80?'ok':'warn'}">${rewPct===null?'未設定':rewPct+'%'}</span></div>
+      <div class="statnum">${yen(totalReward)}</div>
+      <div class="bar ${rewPct>=80?'green':''}"><i style="width:${Math.min(rewPct||0,100)}%"></i></div>
+      <div class="statfoot"><span>目標: ${yen(t.targets.reward)}</span><span>残 ${yen(Math.max(0, t.targets.reward - totalReward))}</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">月間成果件数 <span class="pill ${convPct>=80?'ok':'info'}">${convPct===null?'未設定':convPct+'%'}</span></div>
+      <div class="statnum">${num(totalConv)} 件</div>
+      <div class="bar green"><i style="width:${Math.min(convPct||0,100)}%"></i></div>
+      <div class="statfoot"><span>目標: ${num(t.targets.conv)} 件</span><span>CVR: ${cvr}</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">EPC（1クリックあたり収益）</div>
+      <div class="statnum">${epc}</div>
+      <div class="statfoot" style="margin-top:12px"><span>算出式: 報酬額 / クリック数</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">1成果あたり報酬単価</div>
+      <div class="statnum">${unitRev}</div>
+      <div class="statfoot" style="margin-top:12px"><span>算出式: 報酬額 / 成果件数</span></div>
+    </div>
+  `;
+
+  const roomItems = t.rakutenResources.reduce((s, r) => s + r.items, 0);
+  const roomFollowers = t.rakutenResources.reduce((s, r) => s + r.followers, 0);
+  const roomFollowersDelta = t.rakutenResources.reduce((s, r) => s + r.followersDelta, 0);
+  const activeSns = t.accounts.filter(a => a.status === 'active' && (pf === 'all' || pf === 'rakuten' || a.platform === pf));
+  const snsFollowerDelta = activeSns.reduce((s, a) => s + a.followerDelta, 0);
+  const avgEng = activeSns.length ? (activeSns.reduce((s, a) => s + a.engRate, 0) / activeSns.length).toFixed(1) + '%' : '—';
+  const folPct = pct(snsFollowerDelta, t.targets.followers);
+
+  $('funnelCards').innerHTML = `
+    <div class="card">
+      <div class="statlabel">楽天月間クリック数 <span class="pill info">${clkPct===null?'未設定':clkPct+'%'}</span></div>
+      <div class="statnum">${num(totalClicks)}</div>
+      <div class="bar"><i style="width:${Math.min(clkPct||0,100)}%"></i></div>
+      <div class="statfoot"><span>目標: ${num(t.targets.clicks)}</span><span>CVR ${cvr}</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">楽天ROOM 資産（コレ！ / フォロワー）</div>
+      <div class="statnum">${num(roomItems)} 商品</div>
+      <div class="statfoot" style="margin-top:12px"><span>フォロワー ${num(roomFollowers)}</span><span class="pill ok">+${roomFollowersDelta}</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">X・Threads フォロワー純増</div>
+      <div class="statnum">+${num(snsFollowerDelta)} 人</div>
+      <div class="bar green"><i style="width:${Math.min(folPct||0,100)}%"></i></div>
+      <div class="statfoot"><span>目標: +${num(t.targets.followers)} 人</span><span>対象 ${activeSns.length} アカウント</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">SNS 平均エンゲージメント率</div>
+      <div class="statnum">${avgEng}</div>
+      <div class="statfoot" style="margin-top:12px"><span>稼働中アカウント平均（実測）</span></div>
+    </div>
+  `;
+
+  const todayPosts = t.rakutenResources.reduce((s, r) => s + r.todayPosts, 0);
+  const postsTargetTotal = t.rakutenResources.length * t.targets.dailyPosts;
+  const todayInteract = t.rakutenResources.reduce((s, r) => s + r.todayInteract, 0);
+  const interactTargetTotal = t.rakutenResources.length * t.targets.dailyInteract;
+  const avgAct = activeSns.length ? Math.round(activeSns.reduce((s, a) => s + a.actRate, 0) / activeSns.length) : 0;
+
+  $('activityCards').innerHTML = `
+    <div class="card">
+      <div class="statlabel">楽天デイリー商品投稿（本日）</div>
+      <div class="statnum">${todayPosts} / ${postsTargetTotal} 件</div>
+      <div class="bar green"><i style="width:${Math.min(pct(todayPosts, postsTargetTotal)||0,100)}%"></i></div>
+      <div class="statfoot"><span>達成率 ${pct(todayPosts, postsTargetTotal) ?? '—'}%</span><span>ROOM + SNS連動</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">楽天ROOM交流（本日）</div>
+      <div class="statnum">${todayInteract} / ${interactTargetTotal} 件</div>
+      <div class="bar green"><i style="width:${Math.min(pct(todayInteract, interactTargetTotal)||0,100)}%"></i></div>
+      <div class="statfoot"><span>達成率 ${pct(todayInteract, interactTargetTotal) ?? '—'}%</span><span>コメント+いいね+フォロー</span></div>
+    </div>
+    <div class="card">
+      <div class="statlabel">SNS 運用タスク平均達成率</div>
+      <div class="statnum">${avgAct}%</div>
+      <div class="bar"><i style="width:${avgAct}%"></i></div>
+      <div class="statfoot"><span>いいね・フォロー・リプライ上限比</span></div>
+    </div>
+  `;
+
+  const w403 = t.accounts.reduce((s, a) => s + a.warn403, 0);
+  const wRate = t.accounts.reduce((s, a) => s + a.warnRate, 0);
+  const wLogin = t.accounts.filter(a => a.loginIssue).length;
+  $('riskStrip').innerHTML = `
+    <div class="riskitem ${w403>0?'alert':''}"><div><b style="font-size:12px">HTTP 403 検知（X等）</b><div class="subline">検知時は当日即時停止ルール</div></div><span class="pill ${w403>0?'err':'ok'}">${w403} 件</span></div>
+    <div class="riskitem ${wRate>0?'alert':''}"><div><b style="font-size:12px">レート制限・警告表示</b><div class="subline">操作間隔・件数上限の見直し目安</div></div><span class="pill ${wRate>0?'warn':'ok'}">${wRate} 件</span></div>
+    <div class="riskitem ${wLogin>0?'alert':''}"><div><b style="font-size:12px">ログイン切れ検知</b><div class="subline">手動再ログイン待機アカウント</div></div><span class="pill ${wLogin>0?'err':'ok'}">${wLogin} 件</span></div>
+  `;
+
+  // SVG Trend Chart
+  const maxC = Math.max(...t.trend.map(x => x.clicks), 100);
+  const w = 680, h = 195, padL = 36, padB = 26, padT = 16;
+  const step = (w - padL - 20) / t.trend.length;
+  let bars = '', pts = '', labels = '';
+  t.trend.forEach((pt, i) => {
+    const x = padL + i * step + 10;
+    const bh = Math.round((pt.clicks / maxC) * (h - padB - padT));
+    const y = h - padB - bh;
+    bars += `<rect x="${x}" y="${y}" width="18" height="${bh}" rx="4" fill="#4f46e5" opacity="0.82"><title>${pt.d}: クリック+${pt.clicks} / 投稿${pt.posts}件</title></rect>`;
+    const py = h - padB - Math.round((pt.posts / 5) * (h - padB - padT));
+    pts += `${x + 9},${py} `;
+    if (i % 2 === 0 || i === t.trend.length - 1) {
+      labels += `<text x="${x + 9}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#64748b">${pt.d}</text>`;
+    }
+  });
+  $('trendChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:480px;height:auto;display:block">
+    <line x1="${padL}" y1="${h-padB}" x2="${w-10}" y2="${h-padB}" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="${padL-6}" y="${padT+8}" text-anchor="end" font-size="10" fill="#64748b">${maxC}</text>
+    <text x="${padL-6}" y="${h-padB}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+    ${bars}
+    <polyline fill="none" stroke="#0f766e" stroke-width="2.2" points="${pts}"/>
+    ${labels}
+  </svg>`;
+
+  // Genre attribution summary
+  const genreMap = {};
+  t.ledger.forEach(item => {
+    const acc = t.accounts.find(a => a.handle === item.handle);
+    const g = acc ? acc.genre : 'その他';
+    genreMap[g] = (genreMap[g] || 0) + 1;
+  });
+  const totalL = Math.max(t.ledger.length, 1);
+  $('genreSummary').innerHTML = Object.entries(genreMap).map(([g, cnt]) => {
+    const p = Math.round((cnt / totalL) * 100);
+    return `<div style="margin-bottom:12px">
+      <div class="statlabel"><span>${esc(g)}</span><span>${cnt}件 (${p}%)</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div>
+    </div>`;
+  }).join('') + `<div class="hint">※ 共用ROOMでは投稿台帳のジャンル・商品タイプ比率と日次クリック差分（または商品別CSV）を突合して貢献傾向を把握します。</div>`;
+
+  // Account performance table
+  const rows = t.accounts.filter(a => pf === 'all' || pf === 'rakuten' || a.platform === pf);
+  $('dashAccountRows').innerHTML = rows.map(a => {
+    const rm = t.rakutenResources.find(r => r.key === a.roomKey);
+    const warns = a.warn403 + a.warnRate + (a.loginIssue ? 1 : 0);
+    const stMap = { active: ['ok','運用中'], preparing: ['muted','準備中'], paused: ['warn','一時停止'], suspended: ['err','凍結'] };
+    const st = stMap[a.status] || ['muted', a.status];
+    return `<tr>
+      <td><span class="plat ${a.platform}">${a.platform==='x'?'X':'Threads'}</span></td>
+      <td><b>${esc(a.handle)}</b><div class="subline">${esc(a.name)}</div></td>
+      <td>${esc(a.genre)}</td>
+      <td>${a.affiliate ? (rm ? esc(rm.name) : '<span class="pill warn">未紐づけ</span>') : '<span class="pill muted">アフィリエイト対象外</span>'}</td>
+      <td><span class="pill ${st[0]}">${st[1]}</span></td>
+      <td>${num(a.followers)} <span class="subline">(+${a.followerDelta})</span></td>
+      <td>${a.engRate ? a.engRate + '%' : '—'}</td>
+      <td>${a.status==='active' ? a.actRate + '%' : '—'}</td>
+      <td><span class="pill ${warns>0?'err':'ok'}">${warns} 件</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderAccounts() {
+  const t = T();
+  if (curAccTab === 'rakuten') {
+    $('accountTabContent').innerHTML = `<table>
+      <thead><tr><th>楽天リソースキー</th><th>ROOM / アカウント名</th><th>共用しているSNSアカウント（N:1）</th><th>商品数</th><th>フォロワー</th><th>当月クリック / 報酬</th></tr></thead>
+      <tbody>${t.rakutenResources.map(r => {
+        const linked = t.accounts.filter(a => a.roomKey === r.key);
+        const badges = linked.length ? linked.map(a => `<span class="plat ${a.platform}" style="margin-right:4px">${a.platform==='x'?'X':'TH'}</span>${esc(a.handle)}`).join('<br>') : '<span class="subline">紐づけなし</span>';
+        return `<tr>
+          <td><code>${esc(r.key)}</code></td>
+          <td><b>${esc(r.name)}</b></td>
+          <td>${badges}</td>
+          <td>${num(r.items)}</td>
+          <td>${num(r.followers)} (+${r.followersDelta})</td>
+          <td>${num(r.curClicks)} / <b>${yen(r.curReward)}</b></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+    return;
+  }
+  const list = t.accounts.filter(a => a.platform === curAccTab);
+  $('accountTabContent').innerHTML = `<table>
+    <thead><tr><th>ハンドル / 表示名</th><th>ジャンル</th><th>担当</th><th>状態</th><th>アフィリエイト</th><th>紐づけ楽天ROOM</th><th>最新フォロワー</th></tr></thead>
+    <tbody>${list.map(a => {
+      const rm = t.rakutenResources.find(r => r.key === a.roomKey);
+      return `<tr>
+        <td><b>${esc(a.handle)}</b><div class="subline">${esc(a.name)}</div></td>
+        <td>${esc(a.genre)}</td>
+        <td>${esc(a.assignee)}</td>
+        <td><span class="pill ${a.status==='active'?'ok':'muted'}">${a.status==='active'?'運用中':'準備中'}</span></td>
+        <td>${a.affiliate?'対象':'対象外'}</td>
+        <td>${rm?esc(rm.name):'—'}</td>
+        <td>${num(a.followers)} <span class="subline">(2026-11-30確認)</span></td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
+function populateResourceSelect() {
+  const t = T();
+  const sel = $('inResource');
+  if (!sel) return;
+  sel.innerHTML = t.rakutenResources.map(r => `<option value="${esc(r.key)}">${esc(r.name)} (${esc(r.key)})</option>`).join('');
+  if (t.rakutenResources[0]) {
+    const r = t.rakutenResources[0];
+    $('inClicks').value = r.curClicks + 85;
+    $('inConv').value = r.curConv + 3;
+    $('inReward').value = r.curReward + 2600;
+    $('inRoomItems').value = r.items + 2;
+    $('inRoomFollowers').value = r.followers + 6;
+    $('inRoomInteract').value = r.todayInteract;
+  }
+  previewDelta();
+}
+
+function previewDelta() {
+  const t = T();
+  const r = t.rakutenResources.find(x => x.key === $('inResource').value) || t.rakutenResources[0];
+  if (!r) return;
+  const d = $('inDate').value || '2026-11-30';
+  const sameMonth = d.slice(0, 7) === r.prevDate.slice(0, 7);
+  const c = Number($('inClicks').value || 0);
+  const v = Number($('inConv').value || 0);
+  const w = Number($('inReward').value || 0);
+  const dC = sameMonth ? c - r.prevClicks : c;
+  const dV = sameMonth ? v - r.prevConv : v;
+  const dW = sameMonth ? w - r.prevReward : w;
+  const cvr = c > 0 ? ((v / c) * 100).toFixed(2) + '%' : '—';
+  const epc = c > 0 ? (w / c).toFixed(1) + '円' : '—';
+  const negWarn = (dC < 0 || dV < 0 || dW < 0) ? `<div class="banner warn" style="margin:10px 0 0"><div><strong>累計減少（取消・調整）を検知</strong>前回累計より減少しています。エラーとせず負の差分（調整値）として記録します。</div></div>` : '';
+  const monthNote = !sameMonth ? `<div class="banner" style="margin:10px 0 0"><div><strong>JST 月替わりリセット適用</strong>前回（${r.prevDate}）と別月のため、当月累計をそのまま日次差分として算出します。</div></div>` : '';
+  $('deltaPreview').innerHTML = `
+    <div class="delta-row"><span>前回記録 (${r.prevDate})</span><b>クリック ${num(r.prevClicks)} / 成果 ${num(r.prevConv)} / ${yen(r.prevReward)}</b></div>
+    <div class="delta-row"><span>算出される日次クリック差分</span><b>${dC >= 0 ? '+' : ''}${num(dC)}</b></div>
+    <div class="delta-row"><span>算出される日次成果件数差分</span><b>${dV >= 0 ? '+' : ''}${num(dV)} 件</b></div>
+    <div class="delta-row"><span>算出される日次報酬額差分</span><b>${dW >= 0 ? '+' : ''}${yen(dW)}</b></div>
+    <div class="delta-row"><span>当月 CVR / EPC</span><b>${cvr} / ${epc}</b></div>
+    ${monthNote}${negWarn}
+  `;
+}
+
+function submitManualRakuten() {
+  const t = T();
+  const r = t.rakutenResources.find(x => x.key === $('inResource').value);
+  if (!r) return;
+  r.curClicks = Number($('inClicks').value || 0);
+  r.curConv = Number($('inConv').value || 0);
+  r.curReward = Number($('inReward').value || 0);
+  r.items = Number($('inRoomItems').value || r.items);
+  r.followers = Number($('inRoomFollowers').value || r.followers);
+  r.todayInteract = Number($('inRoomInteract').value || r.todayInteract);
+  t.audits.unshift({
+    time: ($('inDate').value || '2026-11-30') + ' 21:00',
+    actor: '佐藤 結衣 (手動)',
+    type: '日次実績登録',
+    detail: `${r.key} 累計クリック ${num(r.curClicks)} / 報酬 ${yen(r.curReward)}`
+  });
+  renderAll();
+  toast('日次実績を保存し、ダッシュボードKPIを更新しました（モック）');
+}
+
+function validateCsvDemo() {
+  const lines = $('csvInput').value.trim().split('\n');
+  if (lines.length < 2) {
+    $('csvResult').innerHTML = '<div class="banner danger"><div>CSVにデータ行がありません。</div></div>';
+    return;
+  }
+  $('csvResult').innerHTML = `<div class="banner"><div><strong>検証OK（${lines.length - 1}件）</strong>必須列・JST日付形式・テナント所属リソースとの整合を確認しました。</div></div>`;
+}
+
+function importCsvDemo() {
+  validateCsvDemo();
+  T().audits.unshift({ time: '2026-11-30 21:05', actor: '佐藤 結衣 (CSV)', type: 'CSVインポート', detail: '日次実績 1件を取り込み（モック）' });
+  renderAudit();
+  toast('CSVを取り込みました（モック）');
+}
+
+function renderLedger() {
+  const t = T();
+  const q = ($('ledgerSearch')?.value || '').toLowerCase();
+  const pf = $('ledgerPlatFilter')?.value || '';
+  const wf = $('ledgerWarnFilter')?.value || '';
+  const warnCount = t.ledger.filter(x => x.warnings.length > 0).length;
+  $('navLedgerWarn').textContent = warnCount;
+  $('navLedgerWarn').style.display = warnCount > 0 ? 'inline-block' : 'none';
+
+  const list = t.ledger.filter(x => {
+    if (q && !(x.item + x.handle + x.type + x.itemKey).toLowerCase().includes(q)) return false;
+    if (pf && x.platform !== pf) return false;
+    if (wf === 'warn' && x.warnings.length === 0) return false;
+    if (wf === 'ok' && x.warnings.length > 0) return false;
+    return true;
+  });
+
+  $('ledgerRows').innerHTML = list.length ? list.map(x => `<tr>
+    <td>${esc(x.date)}</td>
+    <td><span class="plat ${x.platform}">${x.platform==='x'?'X':'Threads'}</span> <b>${esc(x.handle)}</b></td>
+    <td><b>${esc(x.item)}</b><div class="subline">商品キー: ${esc(x.itemKey)}</div></td>
+    <td>${esc(x.type)}</td>
+    <td>${esc(x.price)}</td>
+    <td>${x.urlFormat==='long_url'?'長いURL':'短縮 (a.r10.to)'}</td>
+    <td>${x.pr ? '<span class="pill ok">#PR有</span>' : '<span class="pill err">未確認</span>'}</td>
+    <td>${x.warnings.length ? x.warnings.map(w => `<span class="pill err" style="margin-right:4px">${esc(w)}</span>`).join('') : '<span class="pill ok">適合</span>'}</td>
+  </tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:28px">該当する投稿履歴はありません。</td></tr>';
+}
+
+function renderTargets() {
+  const tg = T().targets;
+  $('tgtReward').value = tg.reward;
+  $('tgtConv').value = tg.conv;
+  $('tgtClicks').value = tg.clicks;
+  $('tgtFollowers').value = tg.followers;
+  $('tgtDailyPosts').value = tg.dailyPosts;
+  $('tgtDailyInteract').value = tg.dailyInteract;
+}
+
+function saveTargets() {
+  const t = T();
+  t.targets.reward = Number($('tgtReward').value || 0);
+  t.targets.conv = Number($('tgtConv').value || 0);
+  t.targets.clicks = Number($('tgtClicks').value || 0);
+  t.targets.followers = Number($('tgtFollowers').value || 0);
+  t.targets.dailyPosts = Number($('tgtDailyPosts').value || 0);
+  t.targets.dailyInteract = Number($('tgtDailyInteract').value || 0);
+  t.audits.unshift({ time: '2026-11-30 22:25', actor: '佐藤 結衣', type: 'KPI目標更新', detail: `月間報酬目標 ${yen(t.targets.reward)} / クリック目標 ${num(t.targets.clicks)}` });
+  renderAll();
+  toast('KPI目標を保存し、ダッシュボードに反映しました');
+}
+
+function renderMembersTokens() {
+  const t = T();
+  $('tokenRows').innerHTML = t.tokens.map((tk, i) => `<tr>
+    <td><b>${esc(tk.name)}</b></td>
+    <td><code>${esc(tk.scope)}</code></td>
+    <td>${esc(tk.lastUsed)}</td>
+    <td><button class="btn danger small" onclick="revokeTokenDemo(${i})">失効</button></td>
+  </tr>`).join('');
+  $('apiLogRows').innerHTML = t.apiLogs.map(l => `<tr>
+    <td>${esc(l.time)}</td><td>${esc(l.token)}</td><td><code>${esc(l.target)}</code></td><td><span class="pill ok">200 OK</span></td>
+  </tr>`).join('');
+}
+
+function revokeTokenDemo(idx) {
+  openModal('トークン失効の確認', `<p style="font-size:13px">連携トークン「<b>${esc(T().tokens[idx].name)}</b>」を失効させますか？失効後、該当エージェントからの自動取込は拒否されます。</p>`,
+    `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn danger" onclick="T().tokens.splice(${idx},1);closeModal();renderMembersTokens();toast('トークンを失効しました（モック）')">失効を実行</button>`);
+}
+
+function issueTokenDemo() {
+  openModal('Ingestion API トークン発行（デモ）',
+    `<div class="banner warn"><div><strong>平文トークンの取り扱い</strong>本番では発行直後の1回のみ表示し、DBにはハッシュ値のみを保存します。トークンには自テナントの書込権限のみが拘束されます。</div></div>
+     <div class="formrow"><label>トークン名</label><input id="newTokName" value="21時定期分析バッチ用_v2"></div>
+     <div class="formrow"><label>許可スコープ</label><select id="newTokScope"><option value="ingest:daily_snapshots">日次実績書込 (ingest:daily_snapshots)</option><option value="ingest:product_posts">商品投稿台帳書込 (ingest:product_posts)</option></select></div>`,
+    `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="T().tokens.push({name:$('newTokName').value||'新規トークン',scope:$('newTokScope').value,lastUsed:'未使用',status:'active'});closeModal();renderMembersTokens();toast('デモ用トークンを発行しました')">発行する</button>`);
+}
+
+function renderAudit() {
+  $('auditRows').innerHTML = T().audits.map(a => `<tr>
+    <td>${esc(a.time)}</td><td>${esc(a.actor)}</td><td><span class="pill info">${esc(a.type)}</span></td><td>${esc(a.detail)}</td>
+  </tr>`).join('');
+}
+
+function openAddAccountModal() {
+  const t = T();
+  openModal('SNSアカウントを追加（デモ）',
+    `<div class="formrow"><label>プラットフォーム *</label><select id="mPlat"><option value="x">X</option><option value="threads">Threads</option></select></div>
+     <div class="formrow"><label>ハンドル *</label><input id="mHandle" placeholder="@sample_new_account"></div>
+     <div class="formrow"><label>ジャンル *</label><input id="mGenre" placeholder="例：美容、食品、生活雑貨"></div>
+     <div class="formrow"><label>紐づけ楽天ROOM（任意・共用可）</label><select id="mRoom"><option value="">紐づけなし（アフィリエイト対象外）</option>${t.rakutenResources.map(r=>`<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('')}</select></div>
+     <div class="hint">※ パスワード・Cookie・認証トークンは入力・保存しません。</div>`,
+    `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="addAccountDemo()">追加する</button>`);
+}
+
+function addAccountDemo() {
+  const handle = $('mHandle').value.trim();
+  if (!handle) { toast('ハンドルを入力してください'); return; }
+  const roomKey = $('mRoom').value;
+  T().accounts.push({
+    id: 'acc' + Date.now(), platform: $('mPlat').value, handle: handle.startsWith('@') ? handle : '@' + handle,
+    name: handle.replace(/^@/, ''), genre: $('mGenre').value.trim() || '未設定', assignee: '佐藤 結衣',
+    status: 'active', affiliate: Boolean(roomKey), roomKey, followers: 0, followerDelta: 0, engRate: 0, actRate: 0, warn403: 0, warnRate: 0, loginIssue: false
+  });
+  closeModal();
+  renderAll();
+  toast('アカウントを追加しました（モック）');
+}
+
+function openAddPostModal() {
+  const t = T();
+  const opts = t.accounts.filter(a => a.affiliate).map(a => `<option value="${esc(a.handle)}" data-plat="${a.platform}">[${a.platform.toUpperCase()}] ${esc(a.handle)} (${esc(a.genre)})</option>`).join('');
+  openModal('楽天商品投稿を台帳登録（リアルタイムルール検証）',
+    `<div class="grid g2">
+       <div class="formrow"><label>投稿先アカウント *</label><select id="pAcc" onchange="checkPostGuardrails()">${opts}</select></div>
+       <div class="formrow"><label>URL形式 *</label><select id="pUrlFmt" onchange="checkPostGuardrails()"><option value="long_url">長いURL（Threads推奨）</option><option value="short_url_r10">短縮URL a.r10.to（X推奨）</option></select></div>
+     </div>
+     <div class="formrow"><label>商品名 *</label><input id="pName" value="保湿ナイトリペア美容液 30ml" oninput="checkPostGuardrails()"></div>
+     <div class="grid g2">
+       <div class="formrow"><label>商品キー（URL正規化ID）*</label><input id="pKey" value="item-cosme-014" oninput="checkPostGuardrails()"></div>
+       <div class="formrow"><label>商品タイプ *</label><input id="pType" value="美容液" oninput="checkPostGuardrails()"></div>
+     </div>
+     <div class="formrow"><label>確認価格（当日確認値）</label><input id="pPrice" value="3,480円 (11/30確認)"></div>
+     <div class="formrow"><label>投稿本文（文字数チェック用・任意）</label><textarea id="pBody" oninput="checkPostGuardrails()" placeholder="例：乾燥が気になる季節の保湿ケアに。 #PR"></textarea></div>
+     <div class="guard-list" id="guardPreview"></div>`,
+    `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="addPostDemo()">台帳に登録</button>`);
+  checkPostGuardrails();
+}
+
+function evaluateGuardrails() {
+  const t = T();
+  const sel = $('pAcc');
+  const handle = sel.value;
+  const plat = sel.options[sel.selectedIndex]?.dataset.plat || 'x';
+  const key = $('pKey').value.trim();
+  const type = $('pType').value.trim();
+  const urlFmt = $('pUrlFmt').value;
+  const body = $('pBody').value;
+  const warns = [];
+  const dup = t.ledger.some(x => x.itemKey === key);
+  if (dup) warns.push({ lv: 'err', code: '14日重複', msg: '直近14日以内に同一商品キーが投稿済みです' });
+  const prevSameType = t.ledger.some(x => x.handle === handle && x.type === type);
+  if (prevSameType) warns.push({ lv: 'warn', code: '前日同タイプ連続', msg: '同アカウントで同一商品タイプが連続しています' });
+  if (plat === 'threads' && urlFmt === 'short_url_r10') warns.push({ lv: 'err', code: 'Threads短縮URL', msg: 'Threadsでは短縮URL(a.r10.to)がリンクプレビュー404になるため長いURLを推奨' });
+  if (plat === 'x' && body.length > 140) warns.push({ lv: 'err', code: 'X文字数超過', msg: `X無料版上限140文字を超過しています（現在 ${body.length}文字）` });
+  return { plat, handle, warns };
+}
+
+function checkPostGuardrails() {
+  const { warns } = evaluateGuardrails();
+  $('guardPreview').innerHTML = warns.length
+    ? warns.map(w => `<div class="guard-item ${w.lv}"><span><b>[${w.code}]</b> ${w.msg}</span></div>`).join('')
+    : '<div class="guard-item ok"><span>すべての投稿ルールチェック（14日重複・タイプ連続・URL形式・文字数）に適合しています</span></div>';
+}
+
+function addPostDemo() {
+  const name = $('pName').value.trim();
+  if (!name) { toast('商品名を入力してください'); return; }
+  const { plat, handle, warns } = evaluateGuardrails();
+  T().ledger.unshift({
+    date: '2026-11-30 22:30', platform: plat, handle, item: name,
+    itemKey: $('pKey').value.trim() || 'item-new', type: $('pType').value.trim() || '未分類',
+    price: $('pPrice').value.trim() || '未記入', urlFormat: $('pUrlFmt').value, pr: true,
+    warnings: warns.map(w => w.code)
+  });
+  T().audits.unshift({ time: '2026-11-30 22:30', actor: '佐藤 結衣', type: '投稿台帳登録', detail: `${handle} / ${name}` });
+  closeModal();
+  renderAll();
+  toast('商品投稿を台帳に登録しました（モック）');
+}
+
+function openModal(title, body, foot) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = body;
+  $('modalFoot').innerHTML = foot;
+  $('modalback').classList.add('show');
+}
+function closeModal() { $('modalback').classList.remove('show'); }
+
+function renderAll() {
+  renderDashboard();
+  renderAccounts();
+  renderLedger();
+  renderTargets();
+  renderMembersTokens();
+  renderAudit();
+}
+
+populateResourceSelect();
+renderAll();
+</script>
+</body>
+</html>

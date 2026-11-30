@@ -29,3 +29,4 @@ Public Repositoryであることを前提に、公開可能なモックと表示
 | Project | Mock |
 |---|---|
 | P007 X運用管理SaaS | [P007 mock](P007-x-operations-management-saas/mock/index.html) |
+| P008 楽天ROOM・アフィリエイト SNS運用分析SaaS | [P008 mock](P008-rakuten-sns-analytics-saas/mock/index.html) |
