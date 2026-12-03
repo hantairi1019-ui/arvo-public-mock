@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P008 楽天ROOM・アフィリエイト SNS運用分析SaaS | UI Mock</title>
+<title>P008 マルチASP・SNS運用分析SaaS | UI Mock</title>
 <style>
 :root{
   --bg:#f4f6fb;
@@ -25,7 +25,9 @@
   --blue:#1d4ed8;
   --blue-soft:#dbeafe;
   --rakuten:#bf0000;
-  --rakuten-soft:#fee2e2;
+  --amazon:#d97706;
+  --a8:#0369a1;
+  --custom:#6d28d9;
   --shadow:0 6px 24px rgba(15,23,42,.05);
 }
 *{box-sizing:border-box}
@@ -33,7 +35,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,-apple-
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .shell{min-height:100vh;display:flex}
-.sidebar{width:256px;background:var(--nav);color:#fff;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.sidebar{width:258px;background:var(--nav);color:#fff;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0}
 .brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px;border-bottom:1px solid #263047}
 .brandmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#3b82f6);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em;color:#fff}
 .brand strong{font-size:15px;display:block;line-height:1.2}
@@ -78,8 +80,7 @@ button{cursor:pointer}
 .btn.secondary:hover{background:#f8fafc}
 .btn.danger{background:#fff;color:var(--red);border-color:#fecdd3}
 .btn.small{padding:5px 10px;font-size:11px}
-.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
-.tierhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.tierhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;gap:8px;flex-wrap:wrap}
 .tierhead h2{font-size:13px;margin:0;display:flex;align-items:center;gap:8px;letter-spacing:.01em}
 .tierbadge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e2e8f0;color:#334155}
 .tierbadge.kgi{background:var(--brand-soft);color:var(--brand)}
@@ -92,7 +93,7 @@ button{cursor:pointer}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gmain{grid-template-columns:minmax(0,1.45fr) minmax(300px,.95fr)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
-.statlabel{color:var(--muted);font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.statlabel{color:var(--muted);font-size:11px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .statnum{font-size:25px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
 .statfoot{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:6px}
 .bar{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:8px 0 6px}
@@ -106,10 +107,13 @@ button{cursor:pointer}
 .pill.err{background:var(--red-soft);color:var(--red)}
 .pill.info{background:var(--blue-soft);color:var(--blue)}
 .pill.muted{background:#f1f5f9;color:#475569}
-.plat{display:inline-flex;align-items:center;justify-content:center;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em}
-.plat.x{background:#0f172a;color:#fff}
-.plat.threads{background:#334155;color:#fff}
-.plat.rakuten{background:var(--rakuten);color:#fff}
+.plat{display:inline-flex;align-items:center;justify-content:center;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em;color:#fff}
+.plat.x{background:#0f172a}
+.plat.threads{background:#334155}
+.plat.rakuten{background:var(--rakuten)}
+.plat.amazon{background:var(--amazon)}
+.plat.a8{background:var(--a8)}
+.plat.custom{background:var(--custom)}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
 .tabs button{border:0;background:transparent;padding:9px 14px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button.active{color:var(--brand);border-bottom-color:var(--brand)}
@@ -124,16 +128,19 @@ tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:#f8fafc}
 .filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#fcfdff}
 .filters input,.filters select,.formrow input,.formrow select,.formrow textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:var(--ink);font-size:12px;outline:0}
-.filters input{min-width:210px;flex:1}
+.filters input{min-width:200px;flex:1}
 .formrow{margin-bottom:12px}
 .formrow label{display:block;font-size:11px;font-weight:700;margin-bottom:4px;color:#334155}
 .formrow input,.formrow select,.formrow textarea{width:100%}
 .formrow textarea{min-height:84px;resize:vertical}
 .formrow input:focus,.formrow select:focus,.formrow textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.checkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#f8fafc}
+.checkgrid label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;font-size:12px;cursor:pointer}
+.checkgrid input[type="checkbox"]{width:auto}
 .hint{font-size:11px;color:var(--muted);margin-top:4px}
 .subline{font-size:11px;color:var(--muted)}
 .delta-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px}
-.delta-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.delta-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12px;gap:8px}
 .delta-row:last-child{border-bottom:0}
 .codeblock{background:#0f172a;color:#e2e8f0;padding:13px 15px;border-radius:10px;font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;margin:0}
 .chartwrap{width:100%;overflow-x:auto}
@@ -145,7 +152,7 @@ tbody tr:hover{background:#f8fafc}
 .riskitem.alert{border-color:#fecdd3;background:#fff1f2}
 .modalback{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
 .modalback.show{display:flex}
-.modal{width:min(640px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 24px 64px rgba(15,23,42,.28)}
+.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 24px 64px rgba(15,23,42,.28)}
 .modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .modalhead h2{font-size:16px;margin:0}
 .closebtn{border:0;background:#f1f5f9;border-radius:8px;width:30px;height:30px;font-size:16px;color:#334155}
@@ -159,7 +166,7 @@ tbody tr:hover{background:#f8fafc}
 .guard-item.warn{background:var(--amber-soft);color:var(--amber)}
 .guard-item.err{background:var(--red-soft);color:var(--red)}
 @media(max-width:1100px){
-  .sidebar{width:220px}
+  .sidebar{width:224px}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gmain{grid-template-columns:1fr}
 }
@@ -183,14 +190,14 @@ tbody tr:hover{background:#f8fafc}
       <div class="brandmark">P8</div>
       <div>
         <strong>AffiPulse</strong>
-        <small>RAKUTEN × SNS ANALYTICS</small>
+        <small>MULTI-ASP × SNS ANALYTICS</small>
       </div>
     </div>
     <div class="tenant">
       <label for="tenantSelect">現在のワークスペース（Tenant）</label>
       <select id="tenantSelect">
-        <option value="0">サンプル運用チームA（複数SNS）</option>
-        <option value="1">サンプル副業チームB（単一ROOM）</option>
+        <option value="0">サンプル運用チームA（楽天/Amazon/A8）</option>
+        <option value="1">サンプル副業チームB（楽天/Amazon）</option>
       </select>
     </div>
     <div class="navlabel">ANALYTICS</div>
@@ -201,7 +208,7 @@ tbody tr:hover{background:#f8fafc}
       </button>
       <button data-page="accounts">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
-        アカウント・共用ROOM
+        アカウント・ASP管理
       </button>
       <button data-page="ingest">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -209,7 +216,7 @@ tbody tr:hover{background:#f8fafc}
       </button>
       <button data-page="ledger">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        商品投稿台帳
+        商品・案件投稿台帳
         <span class="navbadge warn" id="navLedgerWarn">2</span>
       </button>
       <button data-page="targets">
@@ -253,7 +260,7 @@ tbody tr:hover{background:#f8fafc}
       <div class="banner">
         <div>
           <strong>画面モック（草案・認識合わせ用）</strong>
-          本モックは P008 の要件・4階層KPI表示・操作フローの認識合わせを目的とした試作です。表示中のテナント・アカウント・数値はすべて架空のサンプルデータであり、本番機能・認証・外部API接続の実装済みを示すものではありません。
+          本モックは P008 の要件・4階層KPI表示・マルチASP（楽天・Amazon・A8.net等の自由追加）の認識合わせを目的とした試作です。表示中のテナント・アカウント・数値はすべて架空のサンプルデータであり、本番機能・認証・外部API接続の実装済みを示すものではありません。
         </div>
       </div>
 
@@ -262,22 +269,22 @@ tbody tr:hover{background:#f8fafc}
         <div class="pagehead">
           <div>
             <h1>4階層KPIダッシュボード</h1>
-            <p>楽天ROOM・楽天アフィリエイト・X・Threads の予実と健全性を一画面で把握します（すべて JST 基準）。</p>
+            <p>楽天・Amazon・A8.net 等の自由追加ASPと、X・Threads 複数アカウントの予実を横断分析します（JST 基準）。</p>
           </div>
           <div class="actions">
+            <select class="monthsel" id="dashAspFilter" onchange="renderDashboard()"></select>
             <select class="monthsel" id="dashPlatformFilter" onchange="renderDashboard()">
-              <option value="all">全プラットフォーム</option>
-              <option value="rakuten">楽天ROOM・アフィリエイト</option>
+              <option value="all">全SNS</option>
               <option value="x">X のみ</option>
               <option value="threads">Threads のみ</option>
             </select>
-            <button class="btn secondary" onclick="showPage('targets')">KPI目標を編集</button>
+            <button class="btn secondary" onclick="openAddAspModal()">ASPを追加</button>
             <button class="btn" onclick="showPage('ingest')">日次実績を記録</button>
           </div>
         </div>
 
         <div class="tierhead">
-          <h2><span class="tierbadge kgi">Tier 1: KGI</span> 最終収益成果（楽天アフィリエイト）</h2>
+          <h2><span class="tierbadge kgi">Tier 1: KGI</span> 最終収益成果（全ASP合算 / 選択ASP）</h2>
           <span class="subline" id="kgiAsOf">最終確認: 2026-11-30 21:00 JST（暫定値）</span>
         </div>
         <div class="grid g4" id="kgiCards"></div>
@@ -290,7 +297,7 @@ tbody tr:hover{background:#f8fafc}
 
         <div class="tierhead">
           <h2><span class="tierbadge act">Tier 3: Activity</span> 行動量・ルール達成率（本日 JST）</h2>
-          <span class="subline">デイリー投稿 2件/日・ROOM交流 15件/日 基準</span>
+          <span class="subline">デイリー投稿・ROOM交流・SNS運用タスク</span>
         </div>
         <div class="grid g3" id="activityCards"></div>
 
@@ -304,34 +311,39 @@ tbody tr:hover{background:#f8fafc}
           <div class="card">
             <div class="tablehead" style="padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px">
               <div>
-                <h3>直近14日間 クリック差分 × 商品投稿数 推移</h3>
-                <div class="subline">楽天月次累計から JST 基準で自動算出した日次差分と投稿数の相関</div>
+                <h3>直近14日間 クリック差分 × 商品・案件投稿数 推移</h3>
+                <div class="subline">JST 基準で算出した日次クリック数と投稿数の相関</div>
               </div>
               <div class="chartlegend">
-                <span><i style="background:#4f46e5"></i>日次クリック差分</span>
-                <span><i style="background:#0f766e"></i>商品投稿数</span>
+                <span><i style="background:#4f46e5"></i>日次クリック数</span>
+                <span><i style="background:#0f766e"></i>商品・案件投稿数</span>
               </div>
             </div>
             <div class="chartwrap" id="trendChart"></div>
           </div>
 
-          <div class="card">
-            <div class="tablehead" style="padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px">
+          <div class="card tablecard">
+            <div class="tablehead">
               <div>
-                <h3>共用ROOM ジャンル別傾向（帰属補助）</h3>
-                <div class="subline">投稿台帳のジャンル構成とクリック反応の傾向</div>
+                <h3>アフィリエイト・ASP別 収益内訳</h3>
+                <div class="subline">楽天・Amazon・A8.net・カスタムASPの比較</div>
               </div>
-              <button class="btn secondary small" onclick="showPage('ledger')">台帳へ</button>
+              <button class="btn secondary small" onclick="openAddAspModal()">ASPを追加</button>
             </div>
-            <div id="genreSummary"></div>
+            <div class="tablewrap">
+              <table>
+                <thead><tr><th>ASP / リソース</th><th>クリック</th><th>成果</th><th>報酬額</th><th>EPC</th></tr></thead>
+                <tbody id="aspBreakdownRows"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
         <div class="card tablecard" style="margin-top:18px">
           <div class="tablehead">
             <div>
-              <h3>SNSアカウント別 パフォーマンス一覧（SNS別分離表示）</h3>
-              <div class="subline">X・Threads は同一ジャンルでも別行管理。アフィリエイト対象外は明示区別。</div>
+              <h3>SNSアカウント別 パフォーマンス一覧（SNS別分離・複数ASP紐づけ）</h3>
+              <div class="subline">X・Threads は同一ジャンルでも別行管理。1アカウントに複数ASP（例：楽天＋Amazon＋A8）を紐づけ可能。</div>
             </div>
             <button class="btn secondary small" onclick="showPage('accounts')">アカウント管理へ</button>
           </div>
@@ -342,10 +354,10 @@ tbody tr:hover{background:#f8fafc}
                   <th>SNS</th>
                   <th>アカウント</th>
                   <th>ジャンル</th>
-                  <th>紐づけ楽天ROOM</th>
+                  <th>紐づけASP・ROOM（複数可）</th>
                   <th>状態</th>
-                  <th>フォロワー（月間増減）</th>
-                  <th>エンゲージメント率</th>
+                  <th>フォロワー（増減）</th>
+                  <th>エンゲージ率</th>
                   <th>行動達成率</th>
                   <th>警告数</th>
                 </tr>
@@ -356,27 +368,28 @@ tbody tr:hover{background:#f8fafc}
         </div>
       </section>
 
-      <!-- UI-02: アカウント・共用ROOM管理 -->
+      <!-- UI-02: アカウント・ASP管理 -->
       <section class="page" id="accounts">
         <div class="pagehead">
           <div>
-            <h1>アカウント・共用ROOM管理</h1>
-            <p>X・Threads を SNS ごとに分離管理し、共用される楽天ROOM／アフィリエイトリソースと多対1で紐づけます。</p>
+            <h1>アカウント・アフィリエイト(ASP)管理</h1>
+            <p>X・Threads を SNS ごとに分離管理し、楽天・Amazon・A8.net など自由に追加したASPと多対多（M:N）で紐づけます。</p>
           </div>
           <div class="actions">
-            <button class="btn" onclick="openAddAccountModal()">アカウントを追加</button>
+            <button class="btn secondary" onclick="openAddAspModal()">ASP・アフィリエイトを追加</button>
+            <button class="btn" onclick="openAddAccountModal()">SNSアカウントを追加</button>
           </div>
         </div>
         <div class="banner">
           <div>
-            <strong>セキュリティ原則</strong>
-            SNS・楽天のログインパスワード、セッションCookie、認証トークンは本システムに登録しません。Gmail等の復旧メモは任意ラベルのみ保持する想定です。
+            <strong>セキュリティ原則 ＆ 拡張方針</strong>
+            SNS・各ASPのログインパスワード、Cookie、APIシークレットは登録しません。ASPは「楽天ROOM・楽天アフィリエイト」「Amazonアソシエイト」「A8.net」のほか、任意の名称で何件でも追加できます。
           </div>
         </div>
         <div class="tabs" id="accountTabs">
           <button class="active" data-acctab="x">X アカウント</button>
           <button data-acctab="threads">Threads アカウント</button>
-          <button data-acctab="rakuten">楽天ROOM・アフィリエイト（共用リソース）</button>
+          <button data-acctab="asp">アフィリエイト・ASP（自由追加）</button>
         </div>
         <div class="card tablecard">
           <div class="tablewrap" id="accountTabContent"></div>
@@ -388,7 +401,7 @@ tbody tr:hover{background:#f8fafc}
         <div class="pagehead">
           <div>
             <h1>日次実績入力・API/CSV取込</h1>
-            <p>毎日21時の定期分析データを手動・CSV・Ingestion API の3経路で登録し、月次累計から日次差分を自動算出します。</p>
+            <p>登録済みの全ASP（楽天・Amazon・A8.net・カスタムASP）の日次実績を、各ASPの集計方式（月次累計→差分／日次直接入力）に合わせて記録します。</p>
           </div>
         </div>
         <div class="tabs" id="ingestTabs">
@@ -400,64 +413,65 @@ tbody tr:hover{background:#f8fafc}
         <div id="ingManual">
           <div class="grid g2">
             <div class="card">
-              <h3 style="margin:0 0 14px;font-size:14px">楽天アフィリエイト・ROOM 21時実績入力</h3>
+              <h3 style="margin:0 0 14px;font-size:14px">アフィリエイト・ASP 実績入力</h3>
               <div class="grid g2">
                 <div class="formrow">
                   <label for="inDate">対象日（JST）*</label>
                   <input type="date" id="inDate" value="2026-11-30" oninput="previewDelta()">
                 </div>
                 <div class="formrow">
-                  <label for="inResource">対象楽天リソース *</label>
-                  <select id="inResource" onchange="previewDelta()"></select>
+                  <label for="inResource">対象アフィリエイト / ASP *</label>
+                  <select id="inResource" onchange="onResourceChange()"></select>
                 </div>
               </div>
+              <div id="inModeNotice" class="hint" style="margin-bottom:10px"></div>
               <div class="grid g3">
                 <div class="formrow">
-                  <label for="inClicks">当月累計クリック数 *</label>
-                  <input type="number" id="inClicks" value="1895" min="0" oninput="previewDelta()">
+                  <label for="inClicks" id="lblClicks">クリック数 *</label>
+                  <input type="number" id="inClicks" value="0" min="0" oninput="previewDelta()">
                 </div>
                 <div class="formrow">
-                  <label for="inConv">当月累計成果件数 *</label>
-                  <input type="number" id="inConv" value="44" min="0" oninput="previewDelta()">
+                  <label for="inConv" id="lblConv">成果件数 *</label>
+                  <input type="number" id="inConv" value="0" min="0" oninput="previewDelta()">
                 </div>
                 <div class="formrow">
-                  <label for="inReward">当月累計報酬額（円）*</label>
-                  <input type="number" id="inReward" value="39400" min="0" oninput="previewDelta()">
+                  <label for="inReward" id="lblReward">成果報酬額（円）*</label>
+                  <input type="number" id="inReward" value="0" min="0" oninput="previewDelta()">
                 </div>
               </div>
-              <div class="grid g3">
+              <div id="roomExtraFields" class="grid g3">
                 <div class="formrow">
                   <label for="inRoomItems">ROOM コレ！商品数</label>
-                  <input type="number" id="inRoomItems" value="318" min="0">
+                  <input type="number" id="inRoomItems" value="0" min="0">
                 </div>
                 <div class="formrow">
                   <label for="inRoomFollowers">ROOM フォロワー数</label>
-                  <input type="number" id="inRoomFollowers" value="1264" min="0">
+                  <input type="number" id="inRoomFollowers" value="0" min="0">
                 </div>
                 <div class="formrow">
                   <label for="inRoomInteract">本日 ROOM 交流数</label>
-                  <input type="number" id="inRoomInteract" value="15" min="0">
+                  <input type="number" id="inRoomInteract" value="0" min="0">
                 </div>
               </div>
               <div class="formrow">
                 <label for="inCertainty">確度区分</label>
                 <select id="inCertainty">
-                  <option value="provisional">暫定値（21時確認時点の楽天表示値）</option>
-                  <option value="measured">確定値（月次確定反映後）</option>
+                  <option value="provisional">暫定値（発生・確認時点の表示値）</option>
+                  <option value="measured">確定値（ASP確定反映後）</option>
                 </select>
               </div>
               <div class="actions">
-                <button class="btn" onclick="submitManualRakuten()">実績を保存してダッシュボードに反映</button>
+                <button class="btn" onclick="submitManualAffiliate()">実績を保存してダッシュボードに反映</button>
               </div>
             </div>
 
             <div class="card">
-              <h3 style="margin:0 0 14px;font-size:14px">自動差分・派生KPIプレビュー（JST 月境界考慮）</h3>
+              <h3 style="margin:0 0 14px;font-size:14px">自動算出プレビュー（JST 月境界考慮）</h3>
               <div class="delta-box" id="deltaPreview"></div>
               <div class="hint" style="margin-top:12px">
-                ・同月（YYYY-MM 一致）の直近レコードがある場合は「今回累計 − 前回累計」で日次差分を自動算出します。<br>
-                ・JST の月初（例：12/01）は自動リセットし、当月累計をそのまま日次差分とします。<br>
-                ・取消等で累計が減少した場合はエラーとせず「調整あり（負の差分）」として明示記録します。
+                ・<b>月次累計入力モード</b>（楽天等）：前回累計との差分で日次差分を自動算出。JST月初で自動リセット。<br>
+                ・<b>日次直接入力モード</b>（Amazon・A8.net等）：日別発生値を入力し、当月累計へ自動加算。<br>
+                ・ROOM拡張指標は「ROOM拡張指標あり」のリソース選択時のみ入力欄を表示します。
               </div>
             </div>
           </div>
@@ -465,12 +479,14 @@ tbody tr:hover{background:#f8fafc}
 
         <div id="ingCsv" style="display:none">
           <div class="card">
-            <h3 style="margin:0 0 10px;font-size:14px">CSV インポート（プレビュー・検証デモ）</h3>
-            <p class="subline" style="margin:0 0 12px">楽天アフィリエイト管理画面のレポートCSV、または定型の日次実績CSVを取り込む想定です（フォーマット詳細は OQ-03 で確定）。</p>
+            <h3 style="margin:0 0 10px;font-size:14px">CSV インポート（マルチASP対応・検証デモ）</h3>
+            <p class="subline" style="margin:0 0 12px">楽天・Amazonアソシエイト・A8.net 等、各ASPのレポートCSVまたは共通フォーマットCSVを取り込む想定です（列マッピング詳細は OQ-03）。</p>
             <div class="formrow">
               <label for="csvInput">CSVサンプル（編集して検証できます）</label>
-              <textarea id="csvInput">metric_date,target_type,target_key,cumulative_clicks,cumulative_conversions,cumulative_reward_jpy,certainty
-2026-11-30,rakuten_resource,sample_room_01,1910,45,40200,provisional</textarea>
+              <textarea id="csvInput">metric_date,asp_resource_key,mode,clicks,conversions,reward_jpy,certainty
+2026-11-30,sample_room_01,monthly_cumulative,1910,45,40200,provisional
+2026-11-30,sample_amazon_01,daily_direct,64,4,2180,provisional
+2026-11-30,sample_a8_01,daily_direct,28,2,4400,provisional</textarea>
             </div>
             <div class="actions">
               <button class="btn secondary" onclick="validateCsvDemo()">バリデーション確認</button>
@@ -494,14 +510,12 @@ Content-Type: application/json
   "recorded_at_jst": "2026-11-30T21:00:12+09:00",
   "source": "api",
   "certainty": "provisional",
-  "rakuten_resource_key": "sample_room_01",
+  "affiliate_resource_key": "sample_a8_01",
+  "aggregation_mode": "daily_direct",
   "metrics": {
-    "cumulative_clicks": 1895,
-    "cumulative_conversions": 44,
-    "cumulative_reward_jpy": 39400,
-    "room_items": 318,
-    "room_followers": 1264,
-    "room_likes": 4820
+    "clicks": 28,
+    "conversions": 2,
+    "reward_jpy": 4400
   }
 }</pre>
             </div>
@@ -509,7 +523,7 @@ Content-Type: application/json
               <div class="tablehead"><h3>最近の自動取込ログ（サンプル）</h3></div>
               <div class="tablewrap">
                 <table>
-                  <thead><tr><th>受信日時 (JST)</th><th>トークン</th><th>対象</th><th>結果</th></tr></thead>
+                  <thead><tr><th>受信日時 (JST)</th><th>トークン</th><th>対象ASP</th><th>結果</th></tr></thead>
                   <tbody id="apiLogRows"></tbody>
                 </table>
               </div>
@@ -518,20 +532,21 @@ Content-Type: application/json
         </div>
       </section>
 
-      <!-- UI-04: 楽天商品投稿台帳 -->
+      <!-- UI-04: 商品・案件投稿台帳 -->
       <section class="page" id="ledger">
         <div class="pagehead">
           <div>
-            <h1>楽天商品投稿台帳・ルールチェック</h1>
-            <p>投稿した楽天商品を一覧管理し、14日重複・商品タイプ連続・URL形式（Threads長URL / X短縮URL）を自動検証します。</p>
+            <h1>商品・案件投稿台帳・ルールチェック</h1>
+            <p>楽天・Amazon・A8.net 等すべてのASPの投稿履歴を一覧管理し、14日重複・商品タイプ連続・ASP固有URL形式を自動検証します。</p>
           </div>
           <div class="actions">
-            <button class="btn" onclick="openAddPostModal()">商品投稿を登録</button>
+            <button class="btn" onclick="openAddPostModal()">商品・案件投稿を登録</button>
           </div>
         </div>
         <div class="card tablecard">
           <div class="filters">
-            <input id="ledgerSearch" placeholder="商品名・アカウント・商品タイプで検索" oninput="renderLedger()">
+            <input id="ledgerSearch" placeholder="商品名・案件名・アカウント・商品タイプで検索" oninput="renderLedger()">
+            <select id="ledgerAspFilter" onchange="renderLedger()"></select>
             <select id="ledgerPlatFilter" onchange="renderLedger()">
               <option value="">全SNS</option>
               <option value="x">X</option>
@@ -549,7 +564,8 @@ Content-Type: application/json
                 <tr>
                   <th>投稿日時 (JST)</th>
                   <th>SNS / アカウント</th>
-                  <th>商品名・URLキー</th>
+                  <th>ASP</th>
+                  <th>商品名・案件名</th>
                   <th>商品タイプ</th>
                   <th>確認価格</th>
                   <th>URL形式</th>
@@ -568,13 +584,13 @@ Content-Type: application/json
         <div class="pagehead">
           <div>
             <h1>KPI目標設定（月別）</h1>
-            <p>テナント全体の月間KGIおよび行動量・安全性目標を設定します。保存するとダッシュボード達成率へ即反映されます。</p>
+            <p>テナント全体の全ASP合算KGIおよび行動量・安全性目標を設定します。保存するとダッシュボード達成率へ即反映されます。</p>
           </div>
         </div>
         <div class="card" style="max-width:760px">
           <div class="grid g2">
             <div class="formrow">
-              <label for="tgtReward">月間 成果報酬額目標（円）</label>
+              <label for="tgtReward">月間 成果報酬額目標（全ASP合算・円）</label>
               <input type="number" id="tgtReward" min="0" step="1000">
             </div>
             <div class="formrow">
@@ -582,7 +598,7 @@ Content-Type: application/json
               <input type="number" id="tgtConv" min="0">
             </div>
             <div class="formrow">
-              <label for="tgtClicks">月間 楽天クリック数目標（件）</label>
+              <label for="tgtClicks">月間 アフィリエイトクリック目標（件）</label>
               <input type="number" id="tgtClicks" min="0">
             </div>
             <div class="formrow">
@@ -590,7 +606,7 @@ Content-Type: application/json
               <input type="number" id="tgtFollowers" min="0">
             </div>
             <div class="formrow">
-              <label for="tgtDailyPosts">日次 楽天商品投稿目標（件/日）</label>
+              <label for="tgtDailyPosts">日次 商品・案件投稿目標（件/日）</label>
               <input type="number" id="tgtDailyPosts" min="0">
             </div>
             <div class="formrow">
@@ -648,7 +664,7 @@ Content-Type: application/json
         <div class="pagehead">
           <div>
             <h1>操作履歴・ワークスペース設定</h1>
-            <p>テナント内の実績登録・目標変更・取込操作の監査履歴と基本設定を確認します。</p>
+            <p>テナント内のASP追加・実績登録・目標変更の監査履歴と基本設定を確認します。</p>
           </div>
         </div>
         <div class="grid gmain">
@@ -663,7 +679,7 @@ Content-Type: application/json
           </div>
           <div class="card">
             <h3 style="margin:0 0 12px;font-size:14px">ワークスペース基本設定</h3>
-            <div class="formrow"><label>ワークスペース名</label><input id="setTenantName" value="サンプル運用チームA"></div>
+            <div class="formrow"><label>ワークスペース名</label><input id="setTenantName" value="サンプル運用チームA（楽天/Amazon/A8）"></div>
             <div class="formrow"><label>タイムゾーン（固定基準）</label><input value="Asia/Tokyo (JST / UTC+09:00)" readonly></div>
             <div class="formrow"><label>商品重複チェック期間（日）</label><input type="number" value="14"></div>
             <div class="formrow"><label>定時分析基準時刻</label><input value="21:00 JST"></div>
@@ -716,70 +732,72 @@ Content-Type: application/json
 const tenants = [
   {
     id: 0,
-    name: 'サンプル運用チームA（複数SNS）',
-    targets: { reward: 50000, conv: 60, clicks: 2500, followers: 300, dailyPosts: 2, dailyInteract: 15 },
-    rakutenResources: [
-      { key: 'sample_room_01', name: 'サンプルROOM 本館（共用）', items: 316, followers: 1258, followersDelta: 42, likes: 4810, likesDelta: 190, prevDate: '2026-11-29', prevClicks: 1810, prevConv: 41, prevReward: 36800, curClicks: 1810, curConv: 41, curReward: 36800, todayInteract: 15, todayPosts: 2 },
-      { key: 'sample_room_02', name: 'サンプルROOM 美容別館', items: 112, followers: 480, followersDelta: 18, likes: 1320, likesDelta: 64, prevDate: '2026-11-29', prevClicks: 420, prevConv: 9, prevReward: 8100, curClicks: 420, curConv: 9, curReward: 8100, todayInteract: 12, todayPosts: 2 }
+    name: 'サンプル運用チームA（楽天/Amazon/A8）',
+    targets: { reward: 85000, conv: 95, clicks: 3800, followers: 300, dailyPosts: 3, dailyInteract: 15 },
+    affiliateResources: [
+      { key: 'sample_room_01', aspName: '楽天ROOM・楽天アフィリエイト', aspClass: 'rakuten', name: 'サンプルROOM 本館（共用）', mode: 'monthly_cumulative', hasRoomMetrics: true, items: 316, followers: 1258, followersDelta: 42, likes: 4810, prevDate: '2026-11-29', prevClicks: 1810, prevConv: 41, prevReward: 36800, curClicks: 1810, curConv: 41, curReward: 36800, todayInteract: 15, todayPosts: 2 },
+      { key: 'sample_amazon_01', aspName: 'Amazonアソシエイト', aspClass: 'amazon', name: 'サンプルAmazon メインID', mode: 'daily_direct', hasRoomMetrics: false, items: 0, followers: 0, followersDelta: 0, likes: 0, prevDate: '2026-11-29', prevClicks: 940, prevConv: 27, prevReward: 16400, curClicks: 940, curConv: 27, curReward: 16400, todayInteract: 0, todayPosts: 1 },
+      { key: 'sample_a8_01', aspName: 'A8.net', aspClass: 'a8', name: 'サンプルA8（美容・食品案件）', mode: 'daily_direct', hasRoomMetrics: false, items: 0, followers: 0, followersDelta: 0, likes: 0, prevDate: '2026-11-29', prevClicks: 380, prevConv: 9, prevReward: 21600, curClicks: 380, curConv: 9, curReward: 21600, todayInteract: 0, todayPosts: 1 }
     ],
     accounts: [
-      { id: 'x1', platform: 'x', handle: '@sample_beauty_x', name: 'サンプル美容メモ', genre: '美容', assignee: '中村 彩', status: 'active', affiliate: true, roomKey: 'sample_room_02', followers: 1420, followerDelta: 68, engRate: 3.4, actRate: 94, warn403: 0, warnRate: 0, loginIssue: false },
-      { id: 'x2', platform: 'x', handle: '@sample_gourmet_x', name: 'サンプルお取り寄せ', genre: 'グルメ・食品', assignee: '中村 彩', status: 'active', affiliate: true, roomKey: 'sample_room_01', followers: 980, followerDelta: 41, engRate: 2.9, actRate: 88, warn403: 1, warnRate: 0, loginIssue: false },
-      { id: 'x3', platform: 'x', handle: '@sample_dev_x', name: 'サンプル開発ログ', genre: '個人開発', assignee: '高橋 蓮', status: 'active', affiliate: false, roomKey: '', followers: 2150, followerDelta: 85, engRate: 4.1, actRate: 100, warn403: 0, warnRate: 0, loginIssue: false },
-      { id: 't1', platform: 'threads', handle: '@sample_spice_th', name: 'サンプル旨辛まとめ', genre: 'グルメ・食品', assignee: '佐藤 結衣', status: 'active', affiliate: true, roomKey: 'sample_room_01', followers: 640, followerDelta: 52, engRate: 5.2, actRate: 96, warn403: 0, warnRate: 0, loginIssue: false },
-      { id: 't2', platform: 'threads', handle: '@sample_beauty_th', name: 'サンプルコスメノート', genre: '美容', assignee: '小林 拓海', status: 'active', affiliate: true, roomKey: 'sample_room_02', followers: 490, followerDelta: 34, engRate: 4.6, actRate: 82, warn403: 0, warnRate: 1, loginIssue: false },
-      { id: 't3', platform: 'threads', handle: '@sample_home_th', name: 'サンプル暮らし準備室', genre: '生活雑貨', assignee: '未割当', status: 'preparing', affiliate: true, roomKey: 'sample_room_01', followers: 25, followerDelta: 5, engRate: 0, actRate: 0, warn403: 0, warnRate: 0, loginIssue: false }
+      { id: 'x1', platform: 'x', handle: '@sample_beauty_x', name: 'サンプル美容メモ', genre: '美容', assignee: '中村 彩', status: 'active', affiliate: true, resourceKeys: ['sample_room_01', 'sample_a8_01'], followers: 1420, followerDelta: 68, engRate: 3.4, actRate: 94, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 'x2', platform: 'x', handle: '@sample_gourmet_x', name: 'サンプルお取り寄せ', genre: 'グルメ・食品', assignee: '中村 彩', status: 'active', affiliate: true, resourceKeys: ['sample_room_01', 'sample_amazon_01'], followers: 980, followerDelta: 41, engRate: 2.9, actRate: 88, warn403: 1, warnRate: 0, loginIssue: false },
+      { id: 'x3', platform: 'x', handle: '@sample_dev_x', name: 'サンプル開発ログ', genre: '個人開発', assignee: '高橋 蓮', status: 'active', affiliate: false, resourceKeys: [], followers: 2150, followerDelta: 85, engRate: 4.1, actRate: 100, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 't1', platform: 'threads', handle: '@sample_spice_th', name: 'サンプル旨辛まとめ', genre: 'グルメ・食品', assignee: '佐藤 結衣', status: 'active', affiliate: true, resourceKeys: ['sample_room_01', 'sample_amazon_01'], followers: 640, followerDelta: 52, engRate: 5.2, actRate: 96, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 't2', platform: 'threads', handle: '@sample_beauty_th', name: 'サンプルコスメノート', genre: '美容', assignee: '小林 拓海', status: 'active', affiliate: true, resourceKeys: ['sample_room_01', 'sample_a8_01'], followers: 490, followerDelta: 34, engRate: 4.6, actRate: 82, warn403: 0, warnRate: 1, loginIssue: false },
+      { id: 't3', platform: 'threads', handle: '@sample_home_th', name: 'サンプル暮らし準備室', genre: '生活雑貨', assignee: '未割当', status: 'preparing', affiliate: true, resourceKeys: ['sample_amazon_01'], followers: 25, followerDelta: 5, engRate: 0, actRate: 0, warn403: 0, warnRate: 0, loginIssue: false }
     ],
     trend: [
-      { d: '11/17', clicks: 98, posts: 3 }, { d: '11/18', clicks: 124, posts: 4 }, { d: '11/19', clicks: 110, posts: 3 },
-      { d: '11/20', clicks: 165, posts: 4 }, { d: '11/21', clicks: 142, posts: 4 }, { d: '11/22', clicks: 130, posts: 3 },
-      { d: '11/23', clicks: 158, posts: 4 }, { d: '11/24', clicks: 174, posts: 4 }, { d: '11/25', clicks: 215, posts: 4 },
-      { d: '11/26', clicks: 188, posts: 4 }, { d: '11/27', clicks: 162, posts: 3 }, { d: '11/28', clicks: 194, posts: 4 },
-      { d: '11/29', clicks: 206, posts: 4 }, { d: '11/30', clicks: 179, posts: 4 }
+      { d: '11/17', clicks: 155, posts: 4 }, { d: '11/18', clicks: 184, posts: 5 }, { d: '11/19', clicks: 162, posts: 4 },
+      { d: '11/20', clicks: 235, posts: 5 }, { d: '11/21', clicks: 204, posts: 5 }, { d: '11/22', clicks: 190, posts: 4 },
+      { d: '11/23', clicks: 228, posts: 5 }, { d: '11/24', clicks: 248, posts: 5 }, { d: '11/25', clicks: 312, posts: 6 },
+      { d: '11/26', clicks: 268, posts: 5 }, { d: '11/27', clicks: 231, posts: 4 }, { d: '11/28', clicks: 279, posts: 5 },
+      { d: '11/29', clicks: 294, posts: 5 }, { d: '11/30', clicks: 261, posts: 5 }
     ],
     ledger: [
-      { date: '2026-11-30 08:15', platform: 'threads', handle: '@sample_spice_th', item: '旨辛カップ麺 6種食べ比べセット', itemKey: 'item-spice-001', type: 'カップ麺', price: '1,980円 (11/30確認)', urlFormat: 'long_url', pr: true, warnings: [] },
-      { date: '2026-11-30 08:20', platform: 'x', handle: '@sample_beauty_x', item: '保湿ナイトリペア美容液 30ml', itemKey: 'item-cosme-014', type: '美容液', price: '3,480円 (11/30確認)', urlFormat: 'short_url_r10', pr: true, warnings: [] },
-      { date: '2026-11-29 18:10', platform: 'threads', handle: '@sample_beauty_th', item: '保湿ナイトリペア美容液 30ml', itemKey: 'item-cosme-014', type: '美容液', price: '3,480円 (11/29確認)', urlFormat: 'short_url_r10', pr: true, warnings: ['14日重複', 'Threads短縮URL'] },
-      { date: '2026-11-29 18:05', platform: 'x', handle: '@sample_gourmet_x', item: '北海道産ほたて貝柱 訳あり500g', itemKey: 'item-food-042', type: '海鮮', price: '3,980円 (11/29確認)', urlFormat: 'short_url_r10', pr: true, warnings: [] },
-      { date: '2026-11-28 08:30', platform: 'threads', handle: '@sample_spice_th', item: '薬膳スープ春雨 お試しセット', itemKey: 'item-spice-009', type: 'スープ', price: '1,480円 (11/28確認)', urlFormat: 'long_url', pr: true, warnings: [] },
-      { date: '2026-11-27 18:12', platform: 'threads', handle: '@sample_spice_th', item: '本格スパイス鍋スープ 3袋', itemKey: 'item-spice-008', type: 'スープ', price: '1,620円 (11/27確認)', urlFormat: 'long_url', pr: true, warnings: ['前日同タイプ連続'] }
+      { date: '2026-11-30 08:15', platform: 'threads', handle: '@sample_spice_th', resourceKey: 'sample_room_01', item: '旨辛カップ麺 6種食べ比べセット', itemKey: 'item-spice-001', type: 'カップ麺', price: '1,980円 (11/30確認)', urlFormat: 'long_url', pr: true, warnings: [] },
+      { date: '2026-11-30 08:25', platform: 'x', handle: '@sample_beauty_x', resourceKey: 'sample_a8_01', item: 'トライアルスキンケア初回限定セット（A8案件）', itemKey: 'a8-cosme-102', type: 'スキンケア案件', price: '1,980円 (11/30確認)', urlFormat: 'standard_affiliate_url', pr: true, warnings: [] },
+      { date: '2026-11-29 19:00', platform: 'threads', handle: '@sample_spice_th', resourceKey: 'sample_amazon_01', item: '花椒スパイスミル 詰め替えボトル', itemKey: 'amzn-spice-004', type: '調味料', price: '1,280円 (11/29確認)', urlFormat: 'standard_affiliate_url', pr: true, warnings: [] },
+      { date: '2026-11-29 18:10', platform: 'threads', handle: '@sample_beauty_th', resourceKey: 'sample_room_01', item: '保湿ナイトリペア美容液 30ml', itemKey: 'item-cosme-014', type: '美容液', price: '3,480円 (11/29確認)', urlFormat: 'short_url_r10', pr: true, warnings: ['14日重複', 'Threads短縮URL'] },
+      { date: '2026-11-28 08:30', platform: 'x', handle: '@sample_gourmet_x', resourceKey: 'sample_room_01', item: '北海道産ほたて貝柱 訳あり500g', itemKey: 'item-food-042', type: '海鮮', price: '3,980円 (11/28確認)', urlFormat: 'short_url_r10', pr: true, warnings: [] },
+      { date: '2026-11-27 18:12', platform: 'threads', handle: '@sample_spice_th', resourceKey: 'sample_room_01', item: '本格スパイス鍋スープ 3袋', itemKey: 'item-spice-008', type: 'スープ', price: '1,620円 (11/27確認)', urlFormat: 'long_url', pr: true, warnings: ['前日同タイプ連続'] }
     ],
     tokens: [
       { name: '21時定期分析エージェント用', scope: 'ingest:daily_snapshots', lastUsed: '2026-11-29 21:01 JST', status: 'active' },
-      { name: 'デイリー投稿台帳登録用', scope: 'ingest:product_posts', lastUsed: '2026-11-30 08:21 JST', status: 'active' }
+      { name: 'デイリー投稿台帳登録用', scope: 'ingest:product_posts', lastUsed: '2026-11-30 08:26 JST', status: 'active' }
     ],
     apiLogs: [
-      { time: '2026-11-29 21:01', token: '21時定期分析用', target: 'sample_room_01', ok: true },
-      { time: '2026-11-29 21:01', token: '21時定期分析用', target: 'sample_room_02', ok: true },
-      { time: '2026-11-28 21:04', token: '21時定期分析用', target: 'sample_room_01', ok: true }
+      { time: '2026-11-29 21:01', token: '21時定期分析用', target: 'sample_room_01 (楽天)', ok: true },
+      { time: '2026-11-29 21:02', token: '21時定期分析用', target: 'sample_amazon_01 (Amazon)', ok: true },
+      { time: '2026-11-29 21:03', token: '21時定期分析用', target: 'sample_a8_01 (A8.net)', ok: true }
     ],
     audits: [
-      { time: '2026-11-30 08:21', actor: 'デイリー投稿台帳登録用 (API)', type: '投稿台帳登録', detail: '@sample_beauty_x / 保湿ナイトリペア美容液 30ml' },
-      { time: '2026-11-29 21:01', actor: '21時定期分析エージェント (API)', type: '日次実績取込', detail: 'sample_room_01 累計クリック 1,810 / 報酬 36,800円' },
-      { time: '2026-11-25 14:12', actor: '佐藤 結衣', type: 'KPI目標更新', detail: '2026年11月 報酬目標を 50,000円 に設定' }
+      { time: '2026-11-30 08:25', actor: 'デイリー投稿台帳登録用 (API)', type: '投稿台帳登録', detail: '@sample_beauty_x / A8.net案件を登録' },
+      { time: '2026-11-29 21:03', actor: '21時定期分析エージェント (API)', type: '日次実績取込', detail: 'sample_a8_01 報酬 21,600円（累計）' },
+      { time: '2026-11-25 14:12', actor: '佐藤 結衣', type: 'ASP追加', detail: 'A8.net（sample_a8_01 / 日次直接入力）を追加' }
     ]
   },
   {
     id: 1,
-    name: 'サンプル副業チームB（単一ROOM）',
-    targets: { reward: 20000, conv: 25, clicks: 1000, followers: 120, dailyPosts: 2, dailyInteract: 15 },
-    rakutenResources: [
-      { key: 'sample_room_b1', name: 'サンプル副業ROOM', items: 84, followers: 310, followersDelta: 14, likes: 920, likesDelta: 45, prevDate: '2026-11-29', prevClicks: 610, prevConv: 14, prevReward: 11200, curClicks: 610, curConv: 14, curReward: 11200, todayInteract: 10, todayPosts: 1 }
+    name: 'サンプル副業チームB（楽天/Amazon）',
+    targets: { reward: 25000, conv: 30, clicks: 1200, followers: 120, dailyPosts: 2, dailyInteract: 15 },
+    affiliateResources: [
+      { key: 'sample_room_b1', aspName: '楽天ROOM・楽天アフィリエイト', aspClass: 'rakuten', name: 'サンプル副業ROOM', mode: 'monthly_cumulative', hasRoomMetrics: true, items: 84, followers: 310, followersDelta: 14, likes: 920, prevDate: '2026-11-29', prevClicks: 610, prevConv: 14, prevReward: 11200, curClicks: 610, curConv: 14, curReward: 11200, todayInteract: 10, todayPosts: 1 },
+      { key: 'sample_amazon_b1', aspName: 'Amazonアソシエイト', aspClass: 'amazon', name: 'サンプル副業Amazon', mode: 'daily_direct', hasRoomMetrics: false, items: 0, followers: 0, followersDelta: 0, likes: 0, prevDate: '2026-11-29', prevClicks: 280, prevConv: 7, prevReward: 4900, curClicks: 280, curConv: 7, curReward: 4900, todayInteract: 0, todayPosts: 1 }
     ],
     accounts: [
-      { id: 'bx1', platform: 'x', handle: '@sample_side_x', name: 'サンプル時短家電', genre: '家電・時短', assignee: '佐藤 結衣', status: 'active', affiliate: true, roomKey: 'sample_room_b1', followers: 420, followerDelta: 22, engRate: 2.4, actRate: 75, warn403: 0, warnRate: 0, loginIssue: false },
-      { id: 'bt1', platform: 'threads', handle: '@sample_side_th', name: 'サンプル暮らしメモ', genre: '家電・時短', assignee: '佐藤 結衣', status: 'active', affiliate: true, roomKey: 'sample_room_b1', followers: 310, followerDelta: 19, engRate: 3.8, actRate: 80, warn403: 0, warnRate: 0, loginIssue: true }
+      { id: 'bx1', platform: 'x', handle: '@sample_side_x', name: 'サンプル時短家電', genre: '家電・時短', assignee: '佐藤 結衣', status: 'active', affiliate: true, resourceKeys: ['sample_room_b1', 'sample_amazon_b1'], followers: 420, followerDelta: 22, engRate: 2.4, actRate: 75, warn403: 0, warnRate: 0, loginIssue: false },
+      { id: 'bt1', platform: 'threads', handle: '@sample_side_th', name: 'サンプル暮らしメモ', genre: '家電・時短', assignee: '佐藤 結衣', status: 'active', affiliate: true, resourceKeys: ['sample_room_b1'], followers: 310, followerDelta: 19, engRate: 3.8, actRate: 80, warn403: 0, warnRate: 0, loginIssue: true }
     ],
     trend: [
-      { d: '11/17', clicks: 35, posts: 1 }, { d: '11/18', clicks: 42, posts: 2 }, { d: '11/19', clicks: 38, posts: 1 },
-      { d: '11/20', clicks: 51, posts: 2 }, { d: '11/21', clicks: 44, posts: 2 }, { d: '11/22', clicks: 49, posts: 2 },
-      { d: '11/23', clicks: 40, posts: 1 }, { d: '11/24', clicks: 55, posts: 2 }, { d: '11/25', clicks: 63, posts: 2 },
-      { d: '11/26', clicks: 58, posts: 2 }, { d: '11/27', clicks: 47, posts: 1 }, { d: '11/28', clicks: 54, posts: 2 },
-      { d: '11/29', clicks: 60, posts: 2 }, { d: '11/30', clicks: 48, posts: 1 }
+      { d: '11/17', clicks: 45, posts: 1 }, { d: '11/18', clicks: 52, posts: 2 }, { d: '11/19', clicks: 48, posts: 1 },
+      { d: '11/20', clicks: 61, posts: 2 }, { d: '11/21', clicks: 54, posts: 2 }, { d: '11/22', clicks: 59, posts: 2 },
+      { d: '11/23', clicks: 50, posts: 1 }, { d: '11/24', clicks: 65, posts: 2 }, { d: '11/25', clicks: 73, posts: 2 },
+      { d: '11/26', clicks: 68, posts: 2 }, { d: '11/27', clicks: 57, posts: 1 }, { d: '11/28', clicks: 64, posts: 2 },
+      { d: '11/29', clicks: 70, posts: 2 }, { d: '11/30', clicks: 58, posts: 2 }
     ],
     ledger: [
-      { date: '2026-11-30 08:05', platform: 'threads', handle: '@sample_side_th', item: 'コードレスハンディクリーナー 軽量モデル', itemKey: 'item-elec-003', type: '掃除家電', price: '6,980円 (11/30確認)', urlFormat: 'long_url', pr: true, warnings: [] }
+      { date: '2026-11-30 08:05', platform: 'threads', handle: '@sample_side_th', resourceKey: 'sample_room_b1', item: 'コードレスハンディクリーナー 軽量モデル', itemKey: 'item-elec-003', type: '掃除家電', price: '6,980円 (11/30確認)', urlFormat: 'long_url', pr: true, warnings: [] }
     ],
     tokens: [
       { name: '夜間実績取込トークン', scope: 'ingest:daily_snapshots', lastUsed: '2026-11-29 21:05 JST', status: 'active' }
@@ -802,6 +820,13 @@ const num = n => Number(n || 0).toLocaleString('ja-JP');
 const pct = (a, b) => (!b || b <= 0) ? null : Math.round((a / b) * 100);
 const T = () => tenants[curTenantIdx];
 
+function aspShortLabel(aspName) {
+  if (aspName.includes('楽天')) return '楽天';
+  if (aspName.includes('Amazon')) return 'Amazon';
+  if (aspName.includes('A8')) return 'A8.net';
+  return aspName.slice(0, 8);
+}
+
 function toast(msg) {
   const el = $('toast');
   el.textContent = msg;
@@ -815,9 +840,9 @@ function showPage(id) {
   document.querySelectorAll('.nav button, .mobilebar button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
   const map = {
     dashboard: 'KPIダッシュボード',
-    accounts: 'アカウント・共用ROOM管理',
+    accounts: 'アカウント・アフィリエイト(ASP)管理',
     ingest: '日次実績入力・API/CSV取込',
-    ledger: '楽天商品投稿台帳',
+    ledger: '商品・案件投稿台帳',
     targets: 'KPI目標設定',
     members: 'メンバー・連携トークン',
     audit: '操作履歴・設定'
@@ -831,7 +856,7 @@ document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click'
 $('tenantSelect').addEventListener('change', e => {
   curTenantIdx = Number(e.target.value);
   $('setTenantName').value = T().name;
-  populateResourceSelect();
+  populateAspSelects();
   renderAll();
   toast(T().name + ' に切り替えました（Tenant分離デモ）');
 });
@@ -850,31 +875,53 @@ document.querySelectorAll('[data-ingtab]').forEach(b => b.addEventListener('clic
   $('ingApi').style.display = tab === 'api' ? 'block' : 'none';
 }));
 
+function populateAspSelects() {
+  const t = T();
+  const prevDash = $('dashAspFilter')?.value || 'all';
+  const prevLedger = $('ledgerAspFilter')?.value || '';
+  const prevIn = $('inResource')?.value || '';
+
+  $('dashAspFilter').innerHTML = '<option value="all">全ASP合算（' + t.affiliateResources.length + '件）</option>' +
+    t.affiliateResources.map(r => `<option value="${esc(r.key)}">[${esc(aspShortLabel(r.aspName))}] ${esc(r.name)}</option>`).join('');
+  if (t.affiliateResources.some(r => r.key === prevDash)) $('dashAspFilter').value = prevDash;
+
+  $('ledgerAspFilter').innerHTML = '<option value="">全ASP</option>' +
+    t.affiliateResources.map(r => `<option value="${esc(r.key)}">[${esc(aspShortLabel(r.aspName))}] ${esc(r.name)}</option>`).join('');
+  if (t.affiliateResources.some(r => r.key === prevLedger)) $('ledgerAspFilter').value = prevLedger;
+
+  $('inResource').innerHTML = t.affiliateResources.map(r => `<option value="${esc(r.key)}">[${esc(aspShortLabel(r.aspName))}] ${esc(r.name)}</option>`).join('');
+  if (t.affiliateResources.some(r => r.key === prevIn)) $('inResource').value = prevIn;
+  onResourceChange();
+}
+
 function renderDashboard() {
   const t = T();
-  const pf = $('dashPlatformFilter').value;
-  const totalReward = t.rakutenResources.reduce((s, r) => s + r.curReward, 0);
-  const totalConv = t.rakutenResources.reduce((s, r) => s + r.curConv, 0);
-  const totalClicks = t.rakutenResources.reduce((s, r) => s + r.curClicks, 0);
+  const aspFilter = $('dashAspFilter').value || 'all';
+  const pf = $('dashPlatformFilter').value || 'all';
+  const scopedRes = aspFilter === 'all' ? t.affiliateResources : t.affiliateResources.filter(r => r.key === aspFilter);
+
+  const totalReward = scopedRes.reduce((s, r) => s + r.curReward, 0);
+  const totalConv = scopedRes.reduce((s, r) => s + r.curConv, 0);
+  const totalClicks = scopedRes.reduce((s, r) => s + r.curClicks, 0);
   const cvr = totalClicks > 0 ? ((totalConv / totalClicks) * 100).toFixed(2) + '%' : '—';
   const epc = totalClicks > 0 ? (totalReward / totalClicks).toFixed(1) + '円' : '—';
   const unitRev = totalConv > 0 ? Math.round(totalReward / totalConv).toLocaleString('ja-JP') + '円' : '—';
-  const rewPct = pct(totalReward, t.targets.reward);
-  const convPct = pct(totalConv, t.targets.conv);
-  const clkPct = pct(totalClicks, t.targets.clicks);
+  const rewPct = aspFilter === 'all' ? pct(totalReward, t.targets.reward) : null;
+  const convPct = aspFilter === 'all' ? pct(totalConv, t.targets.conv) : null;
+  const clkPct = aspFilter === 'all' ? pct(totalClicks, t.targets.clicks) : null;
 
   $('kgiCards').innerHTML = `
     <div class="card">
-      <div class="statlabel">月間成果報酬額 <span class="pill ${rewPct>=80?'ok':'warn'}">${rewPct===null?'未設定':rewPct+'%'}</span></div>
+      <div class="statlabel">月間成果報酬額 <span class="pill ${rewPct>=80?'ok':'info'}">${rewPct===null?(aspFilter==='all'?'未設定':'ASP単体'):rewPct+'%'}</span></div>
       <div class="statnum">${yen(totalReward)}</div>
       <div class="bar ${rewPct>=80?'green':''}"><i style="width:${Math.min(rewPct||0,100)}%"></i></div>
-      <div class="statfoot"><span>目標: ${yen(t.targets.reward)}</span><span>残 ${yen(Math.max(0, t.targets.reward - totalReward))}</span></div>
+      <div class="statfoot"><span>${aspFilter==='all'?'全体目標: '+yen(t.targets.reward):'選択ASP単体集計'}</span><span>${aspFilter==='all'?'残 '+yen(Math.max(0, t.targets.reward - totalReward)):''}</span></div>
     </div>
     <div class="card">
-      <div class="statlabel">月間成果件数 <span class="pill ${convPct>=80?'ok':'info'}">${convPct===null?'未設定':convPct+'%'}</span></div>
+      <div class="statlabel">月間成果件数 <span class="pill ${convPct>=80?'ok':'info'}">${convPct===null?(aspFilter==='all'?'未設定':'ASP単体'):convPct+'%'}</span></div>
       <div class="statnum">${num(totalConv)} 件</div>
       <div class="bar green"><i style="width:${Math.min(convPct||0,100)}%"></i></div>
-      <div class="statfoot"><span>目標: ${num(t.targets.conv)} 件</span><span>CVR: ${cvr}</span></div>
+      <div class="statfoot"><span>${aspFilter==='all'?'全体目標: '+num(t.targets.conv)+' 件':'CVR: '+cvr}</span><span>CVR: ${cvr}</span></div>
     </div>
     <div class="card">
       <div class="statlabel">EPC（1クリックあたり収益）</div>
@@ -888,23 +935,24 @@ function renderDashboard() {
     </div>
   `;
 
-  const roomItems = t.rakutenResources.reduce((s, r) => s + r.items, 0);
-  const roomFollowers = t.rakutenResources.reduce((s, r) => s + r.followers, 0);
-  const roomFollowersDelta = t.rakutenResources.reduce((s, r) => s + r.followersDelta, 0);
-  const activeSns = t.accounts.filter(a => a.status === 'active' && (pf === 'all' || pf === 'rakuten' || a.platform === pf));
+  const roomRes = t.affiliateResources.filter(r => r.hasRoomMetrics);
+  const roomItems = roomRes.reduce((s, r) => s + r.items, 0);
+  const roomFollowers = roomRes.reduce((s, r) => s + r.followers, 0);
+  const roomFollowersDelta = roomRes.reduce((s, r) => s + r.followersDelta, 0);
+  const activeSns = t.accounts.filter(a => a.status === 'active' && (pf === 'all' || a.platform === pf) && (aspFilter === 'all' || a.resourceKeys.includes(aspFilter)));
   const snsFollowerDelta = activeSns.reduce((s, a) => s + a.followerDelta, 0);
   const avgEng = activeSns.length ? (activeSns.reduce((s, a) => s + a.engRate, 0) / activeSns.length).toFixed(1) + '%' : '—';
   const folPct = pct(snsFollowerDelta, t.targets.followers);
 
   $('funnelCards').innerHTML = `
     <div class="card">
-      <div class="statlabel">楽天月間クリック数 <span class="pill info">${clkPct===null?'未設定':clkPct+'%'}</span></div>
+      <div class="statlabel">月間アフィリエイトクリック <span class="pill info">${clkPct===null?'—':clkPct+'%'}</span></div>
       <div class="statnum">${num(totalClicks)}</div>
       <div class="bar"><i style="width:${Math.min(clkPct||0,100)}%"></i></div>
       <div class="statfoot"><span>目標: ${num(t.targets.clicks)}</span><span>CVR ${cvr}</span></div>
     </div>
     <div class="card">
-      <div class="statlabel">楽天ROOM 資産（コレ！ / フォロワー）</div>
+      <div class="statlabel">楽天ROOM 拡張資産</div>
       <div class="statnum">${num(roomItems)} 商品</div>
       <div class="statfoot" style="margin-top:12px"><span>フォロワー ${num(roomFollowers)}</span><span class="pill ok">+${roomFollowersDelta}</span></div>
     </div>
@@ -921,24 +969,23 @@ function renderDashboard() {
     </div>
   `;
 
-  const todayPosts = t.rakutenResources.reduce((s, r) => s + r.todayPosts, 0);
-  const postsTargetTotal = t.rakutenResources.length * t.targets.dailyPosts;
-  const todayInteract = t.rakutenResources.reduce((s, r) => s + r.todayInteract, 0);
-  const interactTargetTotal = t.rakutenResources.length * t.targets.dailyInteract;
+  const todayPosts = t.affiliateResources.reduce((s, r) => s + r.todayPosts, 0);
+  const todayInteract = roomRes.reduce((s, r) => s + r.todayInteract, 0);
+  const interactTargetTotal = Math.max(roomRes.length, 1) * t.targets.dailyInteract;
   const avgAct = activeSns.length ? Math.round(activeSns.reduce((s, a) => s + a.actRate, 0) / activeSns.length) : 0;
 
   $('activityCards').innerHTML = `
     <div class="card">
-      <div class="statlabel">楽天デイリー商品投稿（本日）</div>
-      <div class="statnum">${todayPosts} / ${postsTargetTotal} 件</div>
-      <div class="bar green"><i style="width:${Math.min(pct(todayPosts, postsTargetTotal)||0,100)}%"></i></div>
-      <div class="statfoot"><span>達成率 ${pct(todayPosts, postsTargetTotal) ?? '—'}%</span><span>ROOM + SNS連動</span></div>
+      <div class="statlabel">商品・案件デイリー投稿（本日）</div>
+      <div class="statnum">${todayPosts} / ${t.targets.dailyPosts} 件</div>
+      <div class="bar green"><i style="width:${Math.min(pct(todayPosts, t.targets.dailyPosts)||0,100)}%"></i></div>
+      <div class="statfoot"><span>達成率 ${pct(todayPosts, t.targets.dailyPosts) ?? '—'}%</span><span>全ASP合算</span></div>
     </div>
     <div class="card">
       <div class="statlabel">楽天ROOM交流（本日）</div>
       <div class="statnum">${todayInteract} / ${interactTargetTotal} 件</div>
       <div class="bar green"><i style="width:${Math.min(pct(todayInteract, interactTargetTotal)||0,100)}%"></i></div>
-      <div class="statfoot"><span>達成率 ${pct(todayInteract, interactTargetTotal) ?? '—'}%</span><span>コメント+いいね+フォロー</span></div>
+      <div class="statfoot"><span>達成率 ${pct(todayInteract, interactTargetTotal) ?? '—'}%</span><span>ROOM拡張指標あり対象</span></div>
     </div>
     <div class="card">
       <div class="statlabel">SNS 運用タスク平均達成率</div>
@@ -967,7 +1014,7 @@ function renderDashboard() {
     const bh = Math.round((pt.clicks / maxC) * (h - padB - padT));
     const y = h - padB - bh;
     bars += `<rect x="${x}" y="${y}" width="18" height="${bh}" rx="4" fill="#4f46e5" opacity="0.82"><title>${pt.d}: クリック+${pt.clicks} / 投稿${pt.posts}件</title></rect>`;
-    const py = h - padB - Math.round((pt.posts / 5) * (h - padB - padT));
+    const py = h - padB - Math.round((pt.posts / 7) * (h - padB - padT));
     pts += `${x + 9},${py} `;
     if (i % 2 === 0 || i === t.trend.length - 1) {
       labels += `<text x="${x + 9}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#64748b">${pt.d}</text>`;
@@ -982,26 +1029,26 @@ function renderDashboard() {
     ${labels}
   </svg>`;
 
-  // Genre attribution summary
-  const genreMap = {};
-  t.ledger.forEach(item => {
-    const acc = t.accounts.find(a => a.handle === item.handle);
-    const g = acc ? acc.genre : 'その他';
-    genreMap[g] = (genreMap[g] || 0) + 1;
-  });
-  const totalL = Math.max(t.ledger.length, 1);
-  $('genreSummary').innerHTML = Object.entries(genreMap).map(([g, cnt]) => {
-    const p = Math.round((cnt / totalL) * 100);
-    return `<div style="margin-bottom:12px">
-      <div class="statlabel"><span>${esc(g)}</span><span>${cnt}件 (${p}%)</span></div>
-      <div class="bar"><i style="width:${p}%"></i></div>
-    </div>`;
-  }).join('') + `<div class="hint">※ 共用ROOMでは投稿台帳のジャンル・商品タイプ比率と日次クリック差分（または商品別CSV）を突合して貢献傾向を把握します。</div>`;
+  // ASP Breakdown
+  $('aspBreakdownRows').innerHTML = t.affiliateResources.map(r => {
+    const rEpc = r.curClicks > 0 ? (r.curReward / r.curClicks).toFixed(1) + '円' : '—';
+    return `<tr>
+      <td><span class="plat ${r.aspClass}" style="margin-right:5px">${esc(aspShortLabel(r.aspName))}</span><b>${esc(r.name)}</b></td>
+      <td>${num(r.curClicks)}</td>
+      <td>${num(r.curConv)}</td>
+      <td><b>${yen(r.curReward)}</b></td>
+      <td>${rEpc}</td>
+    </tr>`;
+  }).join('');
 
   // Account performance table
-  const rows = t.accounts.filter(a => pf === 'all' || pf === 'rakuten' || a.platform === pf);
+  const rows = t.accounts.filter(a => (pf === 'all' || a.platform === pf) && (aspFilter === 'all' || a.resourceKeys.includes(aspFilter)));
   $('dashAccountRows').innerHTML = rows.map(a => {
-    const rm = t.rakutenResources.find(r => r.key === a.roomKey);
+    const linkedBadges = !a.affiliate ? '<span class="pill muted">アフィリエイト対象外</span>' :
+      (a.resourceKeys.length ? a.resourceKeys.map(k => {
+        const r = t.affiliateResources.find(x => x.key === k);
+        return r ? `<span class="plat ${r.aspClass}" style="margin:0 4px 2px 0">${esc(aspShortLabel(r.aspName))}</span>` : '';
+      }).join('') : '<span class="pill warn">未紐づけ</span>');
     const warns = a.warn403 + a.warnRate + (a.loginIssue ? 1 : 0);
     const stMap = { active: ['ok','運用中'], preparing: ['muted','準備中'], paused: ['warn','一時停止'], suspended: ['err','凍結'] };
     const st = stMap[a.status] || ['muted', a.status];
@@ -1009,7 +1056,7 @@ function renderDashboard() {
       <td><span class="plat ${a.platform}">${a.platform==='x'?'X':'Threads'}</span></td>
       <td><b>${esc(a.handle)}</b><div class="subline">${esc(a.name)}</div></td>
       <td>${esc(a.genre)}</td>
-      <td>${a.affiliate ? (rm ? esc(rm.name) : '<span class="pill warn">未紐づけ</span>') : '<span class="pill muted">アフィリエイト対象外</span>'}</td>
+      <td>${linkedBadges}</td>
       <td><span class="pill ${st[0]}">${st[1]}</span></td>
       <td>${num(a.followers)} <span class="subline">(+${a.followerDelta})</span></td>
       <td>${a.engRate ? a.engRate + '%' : '—'}</td>
@@ -1021,18 +1068,18 @@ function renderDashboard() {
 
 function renderAccounts() {
   const t = T();
-  if (curAccTab === 'rakuten') {
+  if (curAccTab === 'asp') {
     $('accountTabContent').innerHTML = `<table>
-      <thead><tr><th>楽天リソースキー</th><th>ROOM / アカウント名</th><th>共用しているSNSアカウント（N:1）</th><th>商品数</th><th>フォロワー</th><th>当月クリック / 報酬</th></tr></thead>
-      <tbody>${t.rakutenResources.map(r => {
-        const linked = t.accounts.filter(a => a.roomKey === r.key);
-        const badges = linked.length ? linked.map(a => `<span class="plat ${a.platform}" style="margin-right:4px">${a.platform==='x'?'X':'TH'}</span>${esc(a.handle)}`).join('<br>') : '<span class="subline">紐づけなし</span>';
+      <thead><tr><th>ASP種別</th><th>リソース名 / キー</th><th>集計方式</th><th>ROOM拡張</th><th>紐づけ中のSNSアカウント（M:N）</th><th>当月クリック / 報酬</th></tr></thead>
+      <tbody>${t.affiliateResources.map(r => {
+        const linked = t.accounts.filter(a => a.resourceKeys.includes(r.key));
+        const badges = linked.length ? linked.map(a => `<span class="plat ${a.platform}" style="margin-right:4px">${a.platform==='x'?'X':'TH'}</span>${esc(a.handle)}`).join('<br>') : '<span class="subline">未紐づけ</span>';
         return `<tr>
-          <td><code>${esc(r.key)}</code></td>
-          <td><b>${esc(r.name)}</b></td>
+          <td><span class="plat ${r.aspClass}">${esc(aspShortLabel(r.aspName))}</span><div class="subline">${esc(r.aspName)}</div></td>
+          <td><b>${esc(r.name)}</b><div class="subline"><code>${esc(r.key)}</code></div></td>
+          <td><span class="pill info">${r.mode==='monthly_cumulative'?'月次累計→日次自動差分':'日次直接入力→累計加算'}</span></td>
+          <td>${r.hasRoomMetrics?'<span class="pill ok">有効</span>':'<span class="pill muted">なし</span>'}</td>
           <td>${badges}</td>
-          <td>${num(r.items)}</td>
-          <td>${num(r.followers)} (+${r.followersDelta})</td>
           <td>${num(r.curClicks)} / <b>${yen(r.curReward)}</b></td>
         </tr>`;
       }).join('')}</tbody>
@@ -1041,32 +1088,41 @@ function renderAccounts() {
   }
   const list = t.accounts.filter(a => a.platform === curAccTab);
   $('accountTabContent').innerHTML = `<table>
-    <thead><tr><th>ハンドル / 表示名</th><th>ジャンル</th><th>担当</th><th>状態</th><th>アフィリエイト</th><th>紐づけ楽天ROOM</th><th>最新フォロワー</th></tr></thead>
+    <thead><tr><th>ハンドル / 表示名</th><th>ジャンル</th><th>担当</th><th>状態</th><th>紐づけアフィリエイト / ASP（複数可）</th><th>最新フォロワー</th></tr></thead>
     <tbody>${list.map(a => {
-      const rm = t.rakutenResources.find(r => r.key === a.roomKey);
+      const aspLabels = !a.affiliate ? '<span class="pill muted">対象外</span>' :
+        (a.resourceKeys.length ? a.resourceKeys.map(k => {
+          const r = t.affiliateResources.find(x => x.key === k);
+          return r ? `<span class="plat ${r.aspClass}" style="margin-right:4px">${esc(aspShortLabel(r.aspName))}</span>${esc(r.name)}` : '';
+        }).join('<br>') : '<span class="pill warn">未紐づけ</span>');
       return `<tr>
         <td><b>${esc(a.handle)}</b><div class="subline">${esc(a.name)}</div></td>
         <td>${esc(a.genre)}</td>
         <td>${esc(a.assignee)}</td>
         <td><span class="pill ${a.status==='active'?'ok':'muted'}">${a.status==='active'?'運用中':'準備中'}</span></td>
-        <td>${a.affiliate?'対象':'対象外'}</td>
-        <td>${rm?esc(rm.name):'—'}</td>
+        <td>${aspLabels}</td>
         <td>${num(a.followers)} <span class="subline">(2026-11-30確認)</span></td>
       </tr>`;
     }).join('')}</tbody>
   </table>`;
 }
 
-function populateResourceSelect() {
+function onResourceChange() {
   const t = T();
-  const sel = $('inResource');
-  if (!sel) return;
-  sel.innerHTML = t.rakutenResources.map(r => `<option value="${esc(r.key)}">${esc(r.name)} (${esc(r.key)})</option>`).join('');
-  if (t.rakutenResources[0]) {
-    const r = t.rakutenResources[0];
-    $('inClicks').value = r.curClicks + 85;
-    $('inConv').value = r.curConv + 3;
-    $('inReward').value = r.curReward + 2600;
+  const r = t.affiliateResources.find(x => x.key === $('inResource').value) || t.affiliateResources[0];
+  if (!r) return;
+  const isCum = r.mode === 'monthly_cumulative';
+  $('lblClicks').textContent = isCum ? '当月累計クリック数 *' : '本日発生クリック数 *';
+  $('lblConv').textContent = isCum ? '当月累計成果件数 *' : '本日発生成果件数 *';
+  $('lblReward').textContent = isCum ? '当月累計報酬額（円）*' : '本日発生報酬額（円）*';
+  $('inModeNotice').textContent = isCum
+    ? `集計方式：月次累計入力（${r.aspName}）— 前回累計との差分から日次差分を自動算出します。`
+    : `集計方式：日次直接入力（${r.aspName}）— 本日発生分を入力すると当月累計へ自動加算します。`;
+  $('inClicks').value = isCum ? r.curClicks + 85 : 42;
+  $('inConv').value = isCum ? r.curConv + 3 : 2;
+  $('inReward').value = isCum ? r.curReward + 2600 : 3200;
+  $('roomExtraFields').style.display = r.hasRoomMetrics ? 'grid' : 'none';
+  if (r.hasRoomMetrics) {
     $('inRoomItems').value = r.items + 2;
     $('inRoomFollowers').value = r.followers + 6;
     $('inRoomInteract').value = r.todayInteract;
@@ -1076,20 +1132,37 @@ function populateResourceSelect() {
 
 function previewDelta() {
   const t = T();
-  const r = t.rakutenResources.find(x => x.key === $('inResource').value) || t.rakutenResources[0];
+  const r = t.affiliateResources.find(x => x.key === $('inResource').value) || t.affiliateResources[0];
   if (!r) return;
   const d = $('inDate').value || '2026-11-30';
   const sameMonth = d.slice(0, 7) === r.prevDate.slice(0, 7);
   const c = Number($('inClicks').value || 0);
   const v = Number($('inConv').value || 0);
   const w = Number($('inReward').value || 0);
+
+  if (r.mode === 'daily_direct') {
+    const newC = sameMonth ? r.curClicks + c : c;
+    const newV = sameMonth ? r.curConv + v : v;
+    const newW = sameMonth ? r.curReward + w : w;
+    const cvr = newC > 0 ? ((newV / newC) * 100).toFixed(2) + '%' : '—';
+    const epc = newC > 0 ? (newW / newC).toFixed(1) + '円' : '—';
+    $('deltaPreview').innerHTML = `
+      <div class="delta-row"><span>対象ASP / 方式</span><b>${esc(r.aspName)}（日次直接入力）</b></div>
+      <div class="delta-row"><span>本日追加分</span><b>クリック +${num(c)} / 成果 +${num(v)} / +${yen(w)}</b></div>
+      <div class="delta-row"><span>加算後の当月累計クリック</span><b>${num(newC)}</b></div>
+      <div class="delta-row"><span>加算後の当月累計報酬額</span><b>${yen(newW)}</b></div>
+      <div class="delta-row"><span>当月 CVR / EPC</span><b>${cvr} / ${epc}</b></div>
+    `;
+    return;
+  }
+
   const dC = sameMonth ? c - r.prevClicks : c;
   const dV = sameMonth ? v - r.prevConv : v;
   const dW = sameMonth ? w - r.prevReward : w;
   const cvr = c > 0 ? ((v / c) * 100).toFixed(2) + '%' : '—';
   const epc = c > 0 ? (w / c).toFixed(1) + '円' : '—';
-  const negWarn = (dC < 0 || dV < 0 || dW < 0) ? `<div class="banner warn" style="margin:10px 0 0"><div><strong>累計減少（取消・調整）を検知</strong>前回累計より減少しています。エラーとせず負の差分（調整値）として記録します。</div></div>` : '';
-  const monthNote = !sameMonth ? `<div class="banner" style="margin:10px 0 0"><div><strong>JST 月替わりリセット適用</strong>前回（${r.prevDate}）と別月のため、当月累計をそのまま日次差分として算出します。</div></div>` : '';
+  const negWarn = (dC < 0 || dV < 0 || dW < 0) ? `<div class="banner warn" style="margin:10px 0 0"><div><strong>累計減少（取消・調整）を検知</strong>前回累計より減少しています。負の差分（調整値）として記録します。</div></div>` : '';
+  const monthNote = !sameMonth ? `<div class="banner" style="margin:10px 0 0"><div><strong>JST 月替わりリセット適用</strong>前回（${r.prevDate}）と別月のため、当月累計をそのまま日次差分とします。</div></div>` : '';
   $('deltaPreview').innerHTML = `
     <div class="delta-row"><span>前回記録 (${r.prevDate})</span><b>クリック ${num(r.prevClicks)} / 成果 ${num(r.prevConv)} / ${yen(r.prevReward)}</b></div>
     <div class="delta-row"><span>算出される日次クリック差分</span><b>${dC >= 0 ? '+' : ''}${num(dC)}</b></div>
@@ -1100,24 +1173,35 @@ function previewDelta() {
   `;
 }
 
-function submitManualRakuten() {
+function submitManualAffiliate() {
   const t = T();
-  const r = t.rakutenResources.find(x => x.key === $('inResource').value);
+  const r = t.affiliateResources.find(x => x.key === $('inResource').value);
   if (!r) return;
-  r.curClicks = Number($('inClicks').value || 0);
-  r.curConv = Number($('inConv').value || 0);
-  r.curReward = Number($('inReward').value || 0);
-  r.items = Number($('inRoomItems').value || r.items);
-  r.followers = Number($('inRoomFollowers').value || r.followers);
-  r.todayInteract = Number($('inRoomInteract').value || r.todayInteract);
+  const c = Number($('inClicks').value || 0);
+  const v = Number($('inConv').value || 0);
+  const w = Number($('inReward').value || 0);
+  if (r.mode === 'daily_direct') {
+    r.curClicks += c;
+    r.curConv += v;
+    r.curReward += w;
+  } else {
+    r.curClicks = c;
+    r.curConv = v;
+    r.curReward = w;
+  }
+  if (r.hasRoomMetrics) {
+    r.items = Number($('inRoomItems').value || r.items);
+    r.followers = Number($('inRoomFollowers').value || r.followers);
+    r.todayInteract = Number($('inRoomInteract').value || r.todayInteract);
+  }
   t.audits.unshift({
     time: ($('inDate').value || '2026-11-30') + ' 21:00',
     actor: '佐藤 結衣 (手動)',
     type: '日次実績登録',
-    detail: `${r.key} 累計クリック ${num(r.curClicks)} / 報酬 ${yen(r.curReward)}`
+    detail: `[${aspShortLabel(r.aspName)}] ${r.key} 累計クリック ${num(r.curClicks)} / 報酬 ${yen(r.curReward)}`
   });
   renderAll();
-  toast('日次実績を保存し、ダッシュボードKPIを更新しました（モック）');
+  toast(`${r.aspName} の実績を保存し、ダッシュボードKPIを更新しました（モック）`);
 }
 
 function validateCsvDemo() {
@@ -1126,12 +1210,12 @@ function validateCsvDemo() {
     $('csvResult').innerHTML = '<div class="banner danger"><div>CSVにデータ行がありません。</div></div>';
     return;
   }
-  $('csvResult').innerHTML = `<div class="banner"><div><strong>検証OK（${lines.length - 1}件）</strong>必須列・JST日付形式・テナント所属リソースとの整合を確認しました。</div></div>`;
+  $('csvResult').innerHTML = `<div class="banner"><div><strong>検証OK（${lines.length - 1}件・マルチASP）</strong>必須列・JST日付形式・登録済みASPリソースとの整合を確認しました。</div></div>`;
 }
 
 function importCsvDemo() {
   validateCsvDemo();
-  T().audits.unshift({ time: '2026-11-30 21:05', actor: '佐藤 結衣 (CSV)', type: 'CSVインポート', detail: '日次実績 1件を取り込み（モック）' });
+  T().audits.unshift({ time: '2026-11-30 21:05', actor: '佐藤 結衣 (CSV)', type: 'CSVインポート', detail: 'マルチASP日次実績 3件を取り込み（モック）' });
   renderAudit();
   toast('CSVを取り込みました（モック）');
 }
@@ -1139,6 +1223,7 @@ function importCsvDemo() {
 function renderLedger() {
   const t = T();
   const q = ($('ledgerSearch')?.value || '').toLowerCase();
+  const af = $('ledgerAspFilter')?.value || '';
   const pf = $('ledgerPlatFilter')?.value || '';
   const wf = $('ledgerWarnFilter')?.value || '';
   const warnCount = t.ledger.filter(x => x.warnings.length > 0).length;
@@ -1147,22 +1232,29 @@ function renderLedger() {
 
   const list = t.ledger.filter(x => {
     if (q && !(x.item + x.handle + x.type + x.itemKey).toLowerCase().includes(q)) return false;
+    if (af && x.resourceKey !== af) return false;
     if (pf && x.platform !== pf) return false;
     if (wf === 'warn' && x.warnings.length === 0) return false;
     if (wf === 'ok' && x.warnings.length > 0) return false;
     return true;
   });
 
-  $('ledgerRows').innerHTML = list.length ? list.map(x => `<tr>
-    <td>${esc(x.date)}</td>
-    <td><span class="plat ${x.platform}">${x.platform==='x'?'X':'Threads'}</span> <b>${esc(x.handle)}</b></td>
-    <td><b>${esc(x.item)}</b><div class="subline">商品キー: ${esc(x.itemKey)}</div></td>
-    <td>${esc(x.type)}</td>
-    <td>${esc(x.price)}</td>
-    <td>${x.urlFormat==='long_url'?'長いURL':'短縮 (a.r10.to)'}</td>
-    <td>${x.pr ? '<span class="pill ok">#PR有</span>' : '<span class="pill err">未確認</span>'}</td>
-    <td>${x.warnings.length ? x.warnings.map(w => `<span class="pill err" style="margin-right:4px">${esc(w)}</span>`).join('') : '<span class="pill ok">適合</span>'}</td>
-  </tr>`).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:28px">該当する投稿履歴はありません。</td></tr>';
+  const urlMap = { long_url: '長いURL', short_url_r10: '短縮 (a.r10.to)', standard_affiliate_url: '標準ASPリンク' };
+  $('ledgerRows').innerHTML = list.length ? list.map(x => {
+    const r = t.affiliateResources.find(res => res.key === x.resourceKey);
+    const aspBadge = r ? `<span class="plat ${r.aspClass}">${esc(aspShortLabel(r.aspName))}</span>` : '<span class="pill muted">不明</span>';
+    return `<tr>
+      <td>${esc(x.date)}</td>
+      <td><span class="plat ${x.platform}">${x.platform==='x'?'X':'Threads'}</span> <b>${esc(x.handle)}</b></td>
+      <td>${aspBadge}</td>
+      <td><b>${esc(x.item)}</b><div class="subline">キー: ${esc(x.itemKey)}</div></td>
+      <td>${esc(x.type)}</td>
+      <td>${esc(x.price)}</td>
+      <td>${urlMap[x.urlFormat] || esc(x.urlFormat)}</td>
+      <td>${x.pr ? '<span class="pill ok">#PR有</span>' : '<span class="pill err">未確認</span>'}</td>
+      <td>${x.warnings.length ? x.warnings.map(w => `<span class="pill err" style="margin-right:4px">${esc(w)}</span>`).join('') : '<span class="pill ok">適合</span>'}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:28px">該当する投稿履歴はありません。</td></tr>';
 }
 
 function renderTargets() {
@@ -1202,14 +1294,14 @@ function renderMembersTokens() {
 }
 
 function revokeTokenDemo(idx) {
-  openModal('トークン失効の確認', `<p style="font-size:13px">連携トークン「<b>${esc(T().tokens[idx].name)}</b>」を失効させますか？失効後、該当エージェントからの自動取込は拒否されます。</p>`,
+  openModal('トークン失効の確認', `<p style="font-size:13px">連携トークン「<b>${esc(T().tokens[idx].name)}</b>」を失効させますか？</p>`,
     `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn danger" onclick="T().tokens.splice(${idx},1);closeModal();renderMembersTokens();toast('トークンを失効しました（モック）')">失効を実行</button>`);
 }
 
 function issueTokenDemo() {
   openModal('Ingestion API トークン発行（デモ）',
-    `<div class="banner warn"><div><strong>平文トークンの取り扱い</strong>本番では発行直後の1回のみ表示し、DBにはハッシュ値のみを保存します。トークンには自テナントの書込権限のみが拘束されます。</div></div>
-     <div class="formrow"><label>トークン名</label><input id="newTokName" value="21時定期分析バッチ用_v2"></div>
+    `<div class="banner warn"><div><strong>平文トークンの取り扱い</strong>本番では発行直後の1回のみ表示し、トークンには自テナントの書込権限のみが拘束されます。</div></div>
+     <div class="formrow"><label>トークン名</label><input id="newTokName" value="21時マルチASP実績取込用"></div>
      <div class="formrow"><label>許可スコープ</label><select id="newTokScope"><option value="ingest:daily_snapshots">日次実績書込 (ingest:daily_snapshots)</option><option value="ingest:product_posts">商品投稿台帳書込 (ingest:product_posts)</option></select></div>`,
     `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="T().tokens.push({name:$('newTokName').value||'新規トークン',scope:$('newTokScope').value,lastUsed:'未使用',status:'active'});closeModal();renderMembersTokens();toast('デモ用トークンを発行しました')">発行する</button>`);
 }
@@ -1220,13 +1312,91 @@ function renderAudit() {
   </tr>`).join('');
 }
 
+function openAddAspModal() {
+  openModal('アフィリエイト・ASPを自由追加（デモ）',
+    `<div class="formrow">
+       <label>ASP種別プリセット</label>
+       <select id="aspPreset" onchange="syncAspPreset()">
+         <option value="custom">カスタムASP（自由入力）</option>
+         <option value="楽天ROOM・楽天アフィリエイト">楽天ROOM・楽天アフィリエイト</option>
+         <option value="Amazonアソシエイト">Amazonアソシエイト</option>
+         <option value="A8.net">A8.net</option>
+         <option value="もしもアフィリエイト">もしもアフィリエイト</option>
+         <option value="バリューコマース">バリューコマース</option>
+       </select>
+     </div>
+     <div class="formrow"><label>ASP名 *</label><input id="aspNameInput" placeholder="例：もしもアフィリエイト、afb、自社紹介プログラムなど"></div>
+     <div class="grid g2">
+       <div class="formrow"><label>管理表示名 *</label><input id="aspDisplayName" placeholder="例：サンプルもしも（ガジェット用）"></div>
+       <div class="formrow"><label>リソースキー（英数字）*</label><input id="aspKeyInput" placeholder="例：sample_moshimo_01"></div>
+     </div>
+     <div class="grid g2">
+       <div class="formrow">
+         <label>実績の集計方式</label>
+         <select id="aspModeInput">
+           <option value="daily_direct">日次直接入力（Amazon / A8.net等）</option>
+           <option value="monthly_cumulative">月次累計入力→日次差分自動算出（楽天等）</option>
+         </select>
+       </div>
+       <div class="formrow">
+         <label>ROOM拡張指標（商品数・交流数）</label>
+         <select id="aspRoomMetrics">
+           <option value="false">なし（クリック・成果・報酬のみ）</option>
+           <option value="true">あり（楽天ROOM等）</option>
+         </select>
+       </div>
+     </div>
+     <div class="hint">※ 追加したASPは、すぐにダッシュボード・SNS紐づけ・日次実績入力・商品投稿台帳で利用できます。</div>`,
+    `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="addAspDemo()">ASPを追加する</button>`);
+}
+
+function syncAspPreset() {
+  const v = $('aspPreset').value;
+  if (v !== 'custom') {
+    $('aspNameInput').value = v;
+    if (v.includes('楽天')) {
+      $('aspModeInput').value = 'monthly_cumulative';
+      $('aspRoomMetrics').value = 'true';
+    } else {
+      $('aspModeInput').value = 'daily_direct';
+      $('aspRoomMetrics').value = 'false';
+    }
+  } else {
+    $('aspNameInput').value = '';
+  }
+}
+
+function addAspDemo() {
+  const aspName = $('aspNameInput').value.trim();
+  const name = $('aspDisplayName').value.trim();
+  const key = $('aspKeyInput').value.trim() || ('sample_asp_' + Date.now().toString().slice(-4));
+  if (!aspName || !name) { toast('ASP名と管理表示名を入力してください'); return; }
+  const aspClass = aspName.includes('楽天') ? 'rakuten' : aspName.includes('Amazon') ? 'amazon' : aspName.includes('A8') ? 'a8' : 'custom';
+  T().affiliateResources.push({
+    key, aspName, aspClass, name,
+    mode: $('aspModeInput').value,
+    hasRoomMetrics: $('aspRoomMetrics').value === 'true',
+    items: 0, followers: 0, followersDelta: 0, likes: 0,
+    prevDate: '2026-11-30', prevClicks: 0, prevConv: 0, prevReward: 0,
+    curClicks: 0, curConv: 0, curReward: 0, todayInteract: 0, todayPosts: 0
+  });
+  T().audits.unshift({ time: '2026-12-04 01:10', actor: '佐藤 結衣', type: 'ASP追加', detail: `${aspName}（${name} / ${key}）を追加` });
+  closeModal();
+  populateAspSelects();
+  renderAll();
+  toast(`「${aspName}」を追加しました（モック）`);
+}
+
 function openAddAccountModal() {
   const t = T();
-  openModal('SNSアカウントを追加（デモ）',
+  openModal('SNSアカウントを追加（複数ASP紐づけ可）',
     `<div class="formrow"><label>プラットフォーム *</label><select id="mPlat"><option value="x">X</option><option value="threads">Threads</option></select></div>
      <div class="formrow"><label>ハンドル *</label><input id="mHandle" placeholder="@sample_new_account"></div>
-     <div class="formrow"><label>ジャンル *</label><input id="mGenre" placeholder="例：美容、食品、生活雑貨"></div>
-     <div class="formrow"><label>紐づけ楽天ROOM（任意・共用可）</label><select id="mRoom"><option value="">紐づけなし（アフィリエイト対象外）</option>${t.rakutenResources.map(r=>`<option value="${esc(r.key)}">${esc(r.name)}</option>`).join('')}</select></div>
+     <div class="formrow"><label>ジャンル *</label><input id="mGenre" placeholder="例：美容、食品、ガジェット"></div>
+     <div class="formrow">
+       <label>紐づけるアフィリエイト / ASP（複数選択可）</label>
+       <div class="checkgrid">${t.affiliateResources.map(r => `<label><input type="checkbox" name="mAspKeys" value="${esc(r.key)}"> [${esc(aspShortLabel(r.aspName))}] ${esc(r.name)}</label>`).join('')}</div>
+     </div>
      <div class="hint">※ パスワード・Cookie・認証トークンは入力・保存しません。</div>`,
     `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="addAccountDemo()">追加する</button>`);
 }
@@ -1234,31 +1404,35 @@ function openAddAccountModal() {
 function addAccountDemo() {
   const handle = $('mHandle').value.trim();
   if (!handle) { toast('ハンドルを入力してください'); return; }
-  const roomKey = $('mRoom').value;
+  const keys = Array.from(document.querySelectorAll('input[name="mAspKeys"]:checked')).map(el => el.value);
   T().accounts.push({
     id: 'acc' + Date.now(), platform: $('mPlat').value, handle: handle.startsWith('@') ? handle : '@' + handle,
     name: handle.replace(/^@/, ''), genre: $('mGenre').value.trim() || '未設定', assignee: '佐藤 結衣',
-    status: 'active', affiliate: Boolean(roomKey), roomKey, followers: 0, followerDelta: 0, engRate: 0, actRate: 0, warn403: 0, warnRate: 0, loginIssue: false
+    status: 'active', affiliate: keys.length > 0, resourceKeys: keys, followers: 0, followerDelta: 0, engRate: 0, actRate: 0, warn403: 0, warnRate: 0, loginIssue: false
   });
   closeModal();
   renderAll();
-  toast('アカウントを追加しました（モック）');
+  toast('SNSアカウントを追加しました（モック）');
 }
 
 function openAddPostModal() {
   const t = T();
-  const opts = t.accounts.filter(a => a.affiliate).map(a => `<option value="${esc(a.handle)}" data-plat="${a.platform}">[${a.platform.toUpperCase()}] ${esc(a.handle)} (${esc(a.genre)})</option>`).join('');
-  openModal('楽天商品投稿を台帳登録（リアルタイムルール検証）',
+  const accOpts = t.accounts.filter(a => a.affiliate).map(a => `<option value="${esc(a.handle)}" data-plat="${a.platform}">[${a.platform.toUpperCase()}] ${esc(a.handle)} (${esc(a.genre)})</option>`).join('');
+  const aspOpts = t.affiliateResources.map(r => `<option value="${esc(r.key)}" data-asp="${esc(r.aspName)}">[${esc(aspShortLabel(r.aspName))}] ${esc(r.name)}</option>`).join('');
+  openModal('商品・案件投稿を台帳登録（リアルタイムルール検証）',
     `<div class="grid g2">
-       <div class="formrow"><label>投稿先アカウント *</label><select id="pAcc" onchange="checkPostGuardrails()">${opts}</select></div>
-       <div class="formrow"><label>URL形式 *</label><select id="pUrlFmt" onchange="checkPostGuardrails()"><option value="long_url">長いURL（Threads推奨）</option><option value="short_url_r10">短縮URL a.r10.to（X推奨）</option></select></div>
+       <div class="formrow"><label>投稿先アカウント *</label><select id="pAcc" onchange="checkPostGuardrails()">${accOpts}</select></div>
+       <div class="formrow"><label>対象アフィリエイト / ASP *</label><select id="pAsp" onchange="checkPostGuardrails()">${aspOpts}</select></div>
      </div>
-     <div class="formrow"><label>商品名 *</label><input id="pName" value="保湿ナイトリペア美容液 30ml" oninput="checkPostGuardrails()"></div>
      <div class="grid g2">
-       <div class="formrow"><label>商品キー（URL正規化ID）*</label><input id="pKey" value="item-cosme-014" oninput="checkPostGuardrails()"></div>
+       <div class="formrow"><label>商品名 / 案件名 *</label><input id="pName" value="保湿ナイトリペア美容液 30ml" oninput="checkPostGuardrails()"></div>
+       <div class="formrow"><label>URL形式 *</label><select id="pUrlFmt" onchange="checkPostGuardrails()"><option value="long_url">長いURL（楽天×Threads推奨）</option><option value="short_url_r10">短縮URL a.r10.to（楽天×X推奨）</option><option value="standard_affiliate_url">標準ASPリンク（Amazon/A8等）</option></select></div>
+     </div>
+     <div class="grid g2">
+       <div class="formrow"><label>商品・案件キー *</label><input id="pKey" value="item-cosme-014" oninput="checkPostGuardrails()"></div>
        <div class="formrow"><label>商品タイプ *</label><input id="pType" value="美容液" oninput="checkPostGuardrails()"></div>
      </div>
-     <div class="formrow"><label>確認価格（当日確認値）</label><input id="pPrice" value="3,480円 (11/30確認)"></div>
+     <div class="formrow"><label>確認価格（当日確認値）</label><input id="pPrice" value="3,480円 (12/04確認)"></div>
      <div class="formrow"><label>投稿本文（文字数チェック用・任意）</label><textarea id="pBody" oninput="checkPostGuardrails()" placeholder="例：乾燥が気になる季節の保湿ケアに。 #PR"></textarea></div>
      <div class="guard-list" id="guardPreview"></div>`,
     `<button class="btn secondary" onclick="closeModal()">キャンセル</button><button class="btn" onclick="addPostDemo()">台帳に登録</button>`);
@@ -1268,20 +1442,20 @@ function openAddPostModal() {
 function evaluateGuardrails() {
   const t = T();
   const sel = $('pAcc');
+  const aspSel = $('pAsp');
   const handle = sel.value;
   const plat = sel.options[sel.selectedIndex]?.dataset.plat || 'x';
+  const aspName = aspSel.options[aspSel.selectedIndex]?.dataset.asp || '';
   const key = $('pKey').value.trim();
   const type = $('pType').value.trim();
   const urlFmt = $('pUrlFmt').value;
   const body = $('pBody').value;
   const warns = [];
-  const dup = t.ledger.some(x => x.itemKey === key);
-  if (dup) warns.push({ lv: 'err', code: '14日重複', msg: '直近14日以内に同一商品キーが投稿済みです' });
-  const prevSameType = t.ledger.some(x => x.handle === handle && x.type === type);
-  if (prevSameType) warns.push({ lv: 'warn', code: '前日同タイプ連続', msg: '同アカウントで同一商品タイプが連続しています' });
-  if (plat === 'threads' && urlFmt === 'short_url_r10') warns.push({ lv: 'err', code: 'Threads短縮URL', msg: 'Threadsでは短縮URL(a.r10.to)がリンクプレビュー404になるため長いURLを推奨' });
+  if (t.ledger.some(x => x.itemKey === key)) warns.push({ lv: 'err', code: '14日重複', msg: '直近14日以内に同一商品・案件キーが投稿済みです' });
+  if (t.ledger.some(x => x.handle === handle && x.type === type)) warns.push({ lv: 'warn', code: '前日同タイプ連続', msg: '同アカウントで同一商品タイプが連続しています' });
+  if (aspName.includes('楽天') && plat === 'threads' && urlFmt === 'short_url_r10') warns.push({ lv: 'err', code: 'Threads短縮URL', msg: '楽天系×Threadsでは短縮URL(a.r10.to)がプレビュー404になるため長いURLを推奨' });
   if (plat === 'x' && body.length > 140) warns.push({ lv: 'err', code: 'X文字数超過', msg: `X無料版上限140文字を超過しています（現在 ${body.length}文字）` });
-  return { plat, handle, warns };
+  return { plat, handle, resourceKey: aspSel.value, warns };
 }
 
 function checkPostGuardrails() {
@@ -1293,18 +1467,18 @@ function checkPostGuardrails() {
 
 function addPostDemo() {
   const name = $('pName').value.trim();
-  if (!name) { toast('商品名を入力してください'); return; }
-  const { plat, handle, warns } = evaluateGuardrails();
+  if (!name) { toast('商品名・案件名を入力してください'); return; }
+  const { plat, handle, resourceKey, warns } = evaluateGuardrails();
   T().ledger.unshift({
-    date: '2026-11-30 22:30', platform: plat, handle, item: name,
+    date: '2026-12-04 01:15', platform: plat, handle, resourceKey, item: name,
     itemKey: $('pKey').value.trim() || 'item-new', type: $('pType').value.trim() || '未分類',
     price: $('pPrice').value.trim() || '未記入', urlFormat: $('pUrlFmt').value, pr: true,
     warnings: warns.map(w => w.code)
   });
-  T().audits.unshift({ time: '2026-11-30 22:30', actor: '佐藤 結衣', type: '投稿台帳登録', detail: `${handle} / ${name}` });
+  T().audits.unshift({ time: '2026-12-04 01:15', actor: '佐藤 結衣', type: '投稿台帳登録', detail: `${handle} / ${name}` });
   closeModal();
   renderAll();
-  toast('商品投稿を台帳に登録しました（モック）');
+  toast('商品・案件投稿を台帳に登録しました（モック）');
 }
 
 function openModal(title, body, foot) {
@@ -1324,7 +1498,7 @@ function renderAll() {
   renderAudit();
 }
 
-populateResourceSelect();
+populateAspSelects();
 renderAll();
 </script>
 </body>
