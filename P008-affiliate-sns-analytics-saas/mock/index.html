@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>P008 マルチASP・SNS運用分析SaaS | UI Mock</title>
+<title>P008 アフィリエイト・SNS運用分析SaaS | UI Mock</title>
 <style>
 :root{
   --bg:#f4f6fb;
@@ -297,7 +297,7 @@ tbody tr:hover{background:#f8fafc}
 
         <div class="tierhead">
           <h2><span class="tierbadge act">Tier 3: Activity</span> 行動量・ルール達成率（本日 JST）</h2>
-          <span class="subline">デイリー投稿・ROOM交流・SNS運用タスク</span>
+          <span class="subline">商品/案件投稿・チャネル交流・SNS運用タスク</span>
         </div>
         <div class="grid g3" id="activityCards"></div>
 
@@ -354,7 +354,7 @@ tbody tr:hover{background:#f8fafc}
                   <th>SNS</th>
                   <th>アカウント</th>
                   <th>ジャンル</th>
-                  <th>紐づけASP・ROOM（複数可）</th>
+                  <th>紐づけASP・アフィリエイト（複数可）</th>
                   <th>状態</th>
                   <th>フォロワー（増減）</th>
                   <th>エンゲージ率</th>
@@ -441,15 +441,15 @@ tbody tr:hover{background:#f8fafc}
               </div>
               <div id="roomExtraFields" class="grid g3">
                 <div class="formrow">
-                  <label for="inRoomItems">ROOM コレ！商品数</label>
+                  <label for="inRoomItems">チャネル掲載商品数</label>
                   <input type="number" id="inRoomItems" value="0" min="0">
                 </div>
                 <div class="formrow">
-                  <label for="inRoomFollowers">ROOM フォロワー数</label>
+                  <label for="inRoomFollowers">チャネルフォロワー数</label>
                   <input type="number" id="inRoomFollowers" value="0" min="0">
                 </div>
                 <div class="formrow">
-                  <label for="inRoomInteract">本日 ROOM 交流数</label>
+                  <label for="inRoomInteract">本日チャネル交流数</label>
                   <input type="number" id="inRoomInteract" value="0" min="0">
                 </div>
               </div>
@@ -469,9 +469,9 @@ tbody tr:hover{background:#f8fafc}
               <h3 style="margin:0 0 14px;font-size:14px">自動算出プレビュー（JST 月境界考慮）</h3>
               <div class="delta-box" id="deltaPreview"></div>
               <div class="hint" style="margin-top:12px">
-                ・<b>月次累計入力モード</b>（楽天等）：前回累計との差分で日次差分を自動算出。JST月初で自動リセット。<br>
-                ・<b>日次直接入力モード</b>（Amazon・A8.net等）：日別発生値を入力し、当月累計へ自動加算。<br>
-                ・ROOM拡張指標は「ROOM拡張指標あり」のリソース選択時のみ入力欄を表示します。
+                ・<b>月次累計入力モード</b>：前回累計との差分から日次差分を自動算出。JST月初で自動リセット。<br>
+                ・<b>日次直接入力モード</b>：日別発生値を入力し、当月累計へ自動加算。<br>
+                ・チャネル拡張指標（掲載商品数・フォロワー・交流数）は「拡張指標あり」のASP選択時のみ表示します。
               </div>
             </div>
           </div>
@@ -610,7 +610,7 @@ Content-Type: application/json
               <input type="number" id="tgtDailyPosts" min="0">
             </div>
             <div class="formrow">
-              <label for="tgtDailyInteract">日次 楽天ROOM交流目標（件/日）</label>
+              <label for="tgtDailyInteract">日次 チャネル交流目標（件/日）</label>
               <input type="number" id="tgtDailyInteract" min="0">
             </div>
           </div>
@@ -952,9 +952,9 @@ function renderDashboard() {
       <div class="statfoot"><span>目標: ${num(t.targets.clicks)}</span><span>CVR ${cvr}</span></div>
     </div>
     <div class="card">
-      <div class="statlabel">楽天ROOM 拡張資産</div>
-      <div class="statnum">${num(roomItems)} 商品</div>
-      <div class="statfoot" style="margin-top:12px"><span>フォロワー ${num(roomFollowers)}</span><span class="pill ok">+${roomFollowersDelta}</span></div>
+      <div class="statlabel">拡張チャネル資産（ROOM / ストア等）</div>
+      <div class="statnum">${roomRes.length ? num(roomItems) + ' 商品' : '—'}</div>
+      <div class="statfoot" style="margin-top:12px"><span>${roomRes.length ? 'フォロワー ' + num(roomFollowers) : '拡張指標対象なし'}</span>${roomRes.length ? '<span class="pill ok">+' + roomFollowersDelta + '</span>' : ''}</div>
     </div>
     <div class="card">
       <div class="statlabel">X・Threads フォロワー純増</div>
@@ -982,10 +982,10 @@ function renderDashboard() {
       <div class="statfoot"><span>達成率 ${pct(todayPosts, t.targets.dailyPosts) ?? '—'}%</span><span>全ASP合算</span></div>
     </div>
     <div class="card">
-      <div class="statlabel">楽天ROOM交流（本日）</div>
-      <div class="statnum">${todayInteract} / ${interactTargetTotal} 件</div>
-      <div class="bar green"><i style="width:${Math.min(pct(todayInteract, interactTargetTotal)||0,100)}%"></i></div>
-      <div class="statfoot"><span>達成率 ${pct(todayInteract, interactTargetTotal) ?? '—'}%</span><span>ROOM拡張指標あり対象</span></div>
+      <div class="statlabel">チャネル交流施策（本日）</div>
+      <div class="statnum">${roomRes.length ? todayInteract + ' / ' + interactTargetTotal + ' 件' : '—'}</div>
+      <div class="bar green"><i style="width:${roomRes.length ? Math.min(pct(todayInteract, interactTargetTotal)||0,100) : 0}%"></i></div>
+      <div class="statfoot"><span>達成率 ${roomRes.length ? (pct(todayInteract, interactTargetTotal) ?? '—') + '%' : '—'}</span><span>チャネル拡張指標あり対象</span></div>
     </div>
     <div class="card">
       <div class="statlabel">SNS 運用タスク平均達成率</div>
@@ -1070,7 +1070,7 @@ function renderAccounts() {
   const t = T();
   if (curAccTab === 'asp') {
     $('accountTabContent').innerHTML = `<table>
-      <thead><tr><th>ASP種別</th><th>リソース名 / キー</th><th>集計方式</th><th>ROOM拡張</th><th>紐づけ中のSNSアカウント（M:N）</th><th>当月クリック / 報酬</th></tr></thead>
+      <thead><tr><th>ASP種別</th><th>リソース名 / キー</th><th>集計方式</th><th>チャネル拡張指標</th><th>紐づけ中のSNSアカウント（M:N）</th><th>当月クリック / 報酬</th></tr></thead>
       <tbody>${t.affiliateResources.map(r => {
         const linked = t.accounts.filter(a => a.resourceKeys.includes(r.key));
         const badges = linked.length ? linked.map(a => `<span class="plat ${a.platform}" style="margin-right:4px">${a.platform==='x'?'X':'TH'}</span>${esc(a.handle)}`).join('<br>') : '<span class="subline">未紐づけ</span>';
@@ -1239,7 +1239,7 @@ function renderLedger() {
     return true;
   });
 
-  const urlMap = { long_url: '長いURL', short_url_r10: '短縮 (a.r10.to)', standard_affiliate_url: '標準ASPリンク' };
+  const urlMap = { long_url: '標準URL（長URL）', short_url_r10: '短縮URL', standard_affiliate_url: 'ASP標準リンク' };
   $('ledgerRows').innerHTML = list.length ? list.map(x => {
     const r = t.affiliateResources.find(res => res.key === x.resourceKey);
     const aspBadge = r ? `<span class="plat ${r.aspClass}">${esc(aspShortLabel(r.aspName))}</span>` : '<span class="pill muted">不明</span>';
@@ -1318,9 +1318,9 @@ function openAddAspModal() {
        <label>ASP種別プリセット</label>
        <select id="aspPreset" onchange="syncAspPreset()">
          <option value="custom">カスタムASP（自由入力）</option>
-         <option value="楽天ROOM・楽天アフィリエイト">楽天ROOM・楽天アフィリエイト</option>
          <option value="Amazonアソシエイト">Amazonアソシエイト</option>
          <option value="A8.net">A8.net</option>
+         <option value="楽天アフィリエイト / 楽天ROOM">楽天アフィリエイト / 楽天ROOM</option>
          <option value="もしもアフィリエイト">もしもアフィリエイト</option>
          <option value="バリューコマース">バリューコマース</option>
        </select>
@@ -1339,10 +1339,10 @@ function openAddAspModal() {
          </select>
        </div>
        <div class="formrow">
-         <label>ROOM拡張指標（商品数・交流数）</label>
+         <label>チャネル拡張指標（掲載商品数・フォロワー・交流数）</label>
          <select id="aspRoomMetrics">
            <option value="false">なし（クリック・成果・報酬のみ）</option>
-           <option value="true">あり（楽天ROOM等）</option>
+           <option value="true">あり（ROOM / ストア等の独自チャネル付き）</option>
          </select>
        </div>
      </div>
@@ -1426,7 +1426,7 @@ function openAddPostModal() {
      </div>
      <div class="grid g2">
        <div class="formrow"><label>商品名 / 案件名 *</label><input id="pName" value="保湿ナイトリペア美容液 30ml" oninput="checkPostGuardrails()"></div>
-       <div class="formrow"><label>URL形式 *</label><select id="pUrlFmt" onchange="checkPostGuardrails()"><option value="long_url">長いURL（楽天×Threads推奨）</option><option value="short_url_r10">短縮URL a.r10.to（楽天×X推奨）</option><option value="standard_affiliate_url">標準ASPリンク（Amazon/A8等）</option></select></div>
+       <div class="formrow"><label>URL形式 *</label><select id="pUrlFmt" onchange="checkPostGuardrails()"><option value="standard_affiliate_url">ASP標準リンク（Amazon / A8等）</option><option value="long_url">標準URL（長URL・Threads推奨）</option><option value="short_url_r10">短縮URL（X等の文字数節約用）</option></select></div>
      </div>
      <div class="grid g2">
        <div class="formrow"><label>商品・案件キー *</label><input id="pKey" value="item-cosme-014" oninput="checkPostGuardrails()"></div>
@@ -1453,7 +1453,7 @@ function evaluateGuardrails() {
   const warns = [];
   if (t.ledger.some(x => x.itemKey === key)) warns.push({ lv: 'err', code: '14日重複', msg: '直近14日以内に同一商品・案件キーが投稿済みです' });
   if (t.ledger.some(x => x.handle === handle && x.type === type)) warns.push({ lv: 'warn', code: '前日同タイプ連続', msg: '同アカウントで同一商品タイプが連続しています' });
-  if (aspName.includes('楽天') && plat === 'threads' && urlFmt === 'short_url_r10') warns.push({ lv: 'err', code: 'Threads短縮URL', msg: '楽天系×Threadsでは短縮URL(a.r10.to)がプレビュー404になるため長いURLを推奨' });
+  if (plat === 'threads' && urlFmt === 'short_url_r10') warns.push({ lv: 'warn', code: 'Threads短縮URL', msg: 'Threadsでは一部短縮URLでリンクプレビュー404が発生する場合があるため標準URLを推奨します' });
   if (plat === 'x' && body.length > 140) warns.push({ lv: 'err', code: 'X文字数超過', msg: `X無料版上限140文字を超過しています（現在 ${body.length}文字）` });
   return { plat, handle, resourceKey: aspSel.value, warns };
 }
