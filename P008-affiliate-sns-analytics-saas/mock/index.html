@@ -35,7 +35,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,-apple-
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .shell{min-height:100vh;display:flex}
-.sidebar{width:258px;background:var(--nav);color:#fff;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0}
+.sidebar{width:258px;background:var(--nav);color:#fff;padding:20px 14px;display:flex;flex-direction:column;flex-shrink:0;transition:width .2s ease,padding .2s ease}
+.sidebar.collapsed{width:68px;padding:18px 8px}
+.sidebar.collapsed .brand > div:last-child,.sidebar.collapsed .tenant,.sidebar.collapsed .navlabel,.sidebar.collapsed .nav .navtxt,.sidebar.collapsed .navbadge,.sidebar.collapsed .sidefoot{display:none}
+.sidebar.collapsed .brand{justify-content:center;padding:0 0 16px}
+.sidebar.collapsed .nav button{justify-content:center;padding:10px 0}
+.side-toggle{border:1px solid var(--line);background:#fff;color:var(--ink);width:32px;height:32px;border-radius:8px;display:inline-grid;place-items:center;padding:0}
+.side-toggle:hover{background:#f8fafc}
+.side-toggle svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px;border-bottom:1px solid #263047}
 .brandmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#3b82f6);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em;color:#fff}
 .brand strong{font-size:15px;display:block;line-height:1.2}
@@ -202,37 +209,37 @@ tbody tr:hover{background:#f8fafc}
     </div>
     <div class="navlabel">ANALYTICS</div>
     <nav class="nav">
-      <button class="active" data-page="dashboard">
+      <button class="active" data-page="dashboard" title="KPIダッシュボード">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-        KPIダッシュボード
+        <span class="navtxt">KPIダッシュボード</span>
       </button>
-      <button data-page="accounts">
+      <button data-page="accounts" title="アカウント・ASP管理">
         <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>
-        アカウント・ASP管理
+        <span class="navtxt">アカウント・ASP管理</span>
       </button>
-      <button data-page="ingest">
+      <button data-page="ingest" title="日次実績・API/CSV取込">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        日次実績・API/CSV取込
+        <span class="navtxt">日次実績・API/CSV取込</span>
       </button>
-      <button data-page="ledger">
+      <button data-page="ledger" title="商品・案件投稿台帳">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        商品・案件投稿台帳
+        <span class="navtxt">商品・案件投稿台帳</span>
         <span class="navbadge warn" id="navLedgerWarn">2</span>
       </button>
-      <button data-page="targets">
+      <button data-page="targets" title="KPI目標設定">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-        KPI目標設定
+        <span class="navtxt">KPI目標設定</span>
       </button>
     </nav>
     <div class="navlabel">TENANT ADMIN</div>
     <nav class="nav">
-      <button data-page="members">
+      <button data-page="members" title="メンバー・連携トークン">
         <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        メンバー・連携トークン
+        <span class="navtxt">メンバー・連携トークン</span>
       </button>
-      <button data-page="audit">
+      <button data-page="audit" title="操作履歴・設定">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        操作履歴・設定
+        <span class="navtxt">操作履歴・設定</span>
       </button>
     </nav>
     <div class="sidefoot">
@@ -244,6 +251,9 @@ tbody tr:hover{background:#f8fafc}
   <div class="main">
     <header class="topbar">
       <div class="topleft">
+        <button class="side-toggle" id="sideToggle" title="左メニューを折り畳む / 展開する" aria-label="左メニュー開閉">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
         <span class="crumb">P008 Workspace / <b id="crumb">KPIダッシュボード</b></span>
       </div>
       <div class="topright">
@@ -1500,6 +1510,9 @@ function renderAll() {
 
 populateAspSelects();
 renderAll();
+$('sideToggle').addEventListener('click', () => {
+  document.querySelector('.sidebar').classList.toggle('collapsed');
+});
 </script>
 </body>
 </html>

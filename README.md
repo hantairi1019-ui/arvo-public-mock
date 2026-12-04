@@ -28,5 +28,7 @@ Public Repositoryであることを前提に、公開可能なモックと表示
 
 | Project | Mock |
 |---|---|
+| P004 VALUE EDGE | [P004 mock](P004-value-edge/mock/index.html) |
+| P006 飲食店スタッフ管理SaaS | [P006 mock](P006-restaurant-staff-management/mock/index.html) |
 | P007 X運用管理SaaS | [P007 mock](P007-x-operations-management-saas/mock/index.html) |
 | P008 アフィリエイト・SNS運用分析SaaS | [P008 mock](P008-affiliate-sns-analytics-saas/mock/index.html) |
